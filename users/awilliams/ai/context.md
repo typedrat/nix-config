@@ -33,6 +33,35 @@ following your change, and not as a record of how the code got here.
 Litmus test: if a comment only makes sense to someone who watched you write
 it, delete or rewrite it.
 
+## Naming
+
+Every name you choose — files, scripts, directories, functions, variables,
+types, flags, config keys, commits, branches, log lines, error messages, UI
+labels, anything — uses precise, professional vocabulary. Pick the word a 1972
+IBM engineer would write in a specification. No slang, no casual shorthand, no
+cute or clever names, no words borrowed from chat or startup culture.
+
+- Name the operation or the state, not a mood. A script that deploys
+  dashboards is `deploy_dashboards.sh`, not `push_dashboards.sh`. A failure is
+  an `Error` or a `Fatal error`, never "Oops!", "Whoops", "Uh oh", or
+  "Something went wrong" standing in for the actual condition.
+- Prefer the established technical term over its colloquial replacement:
+  release, not ship; deprecate, not sunset; transfer, not move money;
+  acknowledge or confirm, not "Got it!"; retry, not "try again"; access
+  denied, not "not allowed"; program or application where the distinction
+  matters, not app for everything.
+- Text the program shows is a statement of fact, not conversation. No
+  exclamation marks, emoji, apologies, reassurance ("it's not your fault"),
+  calls to action ("Get it now!"), or friendly filler ("Hang tight", "You're
+  in!"). Say what happened and what the reader can do about it.
+- Commit messages and branch names follow the same rule: `fix`, `remove`,
+  `rename`, not `nuke`, `yeet`, or `tweak`.
+
+This is a principle, not a word list; the examples illustrate it and do not
+bound it. Two limits: a name fixed by an external API, protocol, or tool stays
+as that interface spells it, and an existing codebase's established domain
+terms win over a "better" synonym — consistency is part of precision.
+
 ## System Python
 
 The system-wide `python3` (declared in nix-config, available on every host
