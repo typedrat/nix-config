@@ -38,6 +38,7 @@ in {
       context7 = ./awilliams/ai/rules/context7.md;
       no-find-root = ./awilliams/ai/rules/no-find-root.md;
     };
+    cli.ai.skills.research-sources = "${pkgs.research-sources}/share/research-sources/skill";
     cli.ai.opencode.settings.permissions = [
       {
         action = "external_directory";

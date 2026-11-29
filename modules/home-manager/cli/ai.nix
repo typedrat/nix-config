@@ -156,6 +156,7 @@ in {
       (with pkgs; [
         (osConfig.rat.agentSlice.wrap codex)
         llm
+        research-sources
         # hiPrio: wins the `hf` binary collision against huggingface-hub
         # pulled transitively into the cli/python.nix scripting environment
         # (e.g. via gradio).
