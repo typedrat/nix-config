@@ -37,9 +37,11 @@ it, delete or rewrite it.
 
 Every name you choose — files, scripts, directories, functions, variables,
 types, flags, config keys, commits, branches, log lines, error messages, UI
-labels, anything — uses precise, professional vocabulary. Pick the word a 1972
-IBM engineer would write in a specification. No slang, no casual shorthand, no
-cute or clever names, no words borrowed from chat or startup culture.
+labels, anything — uses precise, professional vocabulary: the register of a
+well-written specification or reference manual, with every word spelled out.
+No slang, no cute or clever names, no words borrowed from chat or startup
+culture, and no cryptic abbreviations or mnemonics either; formality is not
+an excuse for names only their author can decode.
 
 - Name the operation or the state, not a mood. A script that deploys
   dashboards is `deploy_dashboards.sh`, not `push_dashboards.sh`. A failure is
