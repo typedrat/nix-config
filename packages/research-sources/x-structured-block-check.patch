@@ -1,0 +1,131 @@
+diff --git a/src/rsrc/channels/check.py b/src/rsrc/channels/check.py
+index 77f39fc..7c82858 100644
+--- a/src/rsrc/channels/check.py
++++ b/src/rsrc/channels/check.py
+@@ -185,7 +185,7 @@ def _live_read(ctx, attempts: list, raw: dict) -> dict:
+         attempts.append(env.attempt(xc.FX_BACKEND, code, client.requests_made, env.elapsed_ms(started)))
+         raise _Failed(code, f"post {LIVE_X_POST}: {record['error']}", raw)
+     attempts.append(env.attempt(record["source"], "ok", client.requests_made, env.elapsed_ms(started)))
+-    _, rejection = checks.screen_read(xc.to_item(record), LIVE_X_POST)
++    _, rejection = checks.screen_read(xc.to_item(record), LIVE_X_POST, structured=True)
+     if rejection:
+         code = "blocked" if rejection["reason"] == "blocked_page" else "url_mismatch"
+         raise _Failed(code, f"post {LIVE_X_POST}: {rejection['reason']}", raw)
+diff --git a/src/rsrc/channels/x/__init__.py b/src/rsrc/channels/x/__init__.py
+index 81e546f..b3588d1 100644
+--- a/src/rsrc/channels/x/__init__.py
++++ b/src/rsrc/channels/x/__init__.py
+@@ -277,7 +277,7 @@ def run_read(args, ctx) -> dict:
+             continue
+         attempts.append(env.attempt(record["source"], "ok", requests, env.elapsed_ms(started)))
+         post = {key: record[key] for key in ("id", "url", "text")}
+-        _, rejection = checks.screen_read(post, fx.parse_id(arg))
++        _, rejection = checks.screen_read(post, fx.parse_id(arg), structured=True)
+         if rejection:
+             rejected.append(rejection)
+             if rejection["reason"] == "blocked_page":
+@@ -315,12 +315,6 @@ def run_thread(args, ctx) -> dict:
+         return env.envelope(CHANNEL, "thread", input, FX_BACKEND, error=env.error(e.code, str(e)),
+                             meta={"attempts": [env.attempt(FX_BACKEND, e.code, requests, env.elapsed_ms(started))]})
+     asked = next(record for record in records if record["id"] == post_id)
+-    if isinstance(asked["text"], str) and checks.is_block_page(None, asked["text"]):
+-        # `x read` rejects the same record, so it must not come back here as a quotable post.
+-        return env.envelope(CHANNEL, "thread", input, FX_BACKEND,
+-                            error=env.error("blocked", f"{args.post}: the returned post is a block or login page"),
+-                            meta={"attempts": [_attempt(FX_BACKEND, "blocked", client, started)],
+-                                  "rejected": [{"url": asked["url"], "reason": "blocked_page"}]})
+     count = len(records)
+     notes = ["1 post returned" if count == 1 else f"{count} posts returned"]
+     if (total := fx.numbered_thread_total(records)) and total > count:
+diff --git a/src/rsrc/channels/x/fx.py b/src/rsrc/channels/x/fx.py
+index 469bf1c..9bf3ffd 100644
+--- a/src/rsrc/channels/x/fx.py
++++ b/src/rsrc/channels/x/fx.py
+@@ -159,9 +159,9 @@ def _no_thread(client, post_id: str, context: str, syndication_client) -> HttpEr
+     unconfirmed = f"{context}. FxTwitter could not confirm whether the post is missing"
+     try:
+         post = read(client, post_id, syndication_client=syndication_client)
+-        # The same screen `x read` applies: another post or a login page confirms nothing.
++        # The same screen `x read` applies: another post confirms nothing.
+         rejected = "error" not in post and checks.screen_read(
+-            {key: post.get(key) for key in ("id", "url", "text")}, post_id)[1]
++            {key: post.get(key) for key in ("id", "url", "text")}, post_id, structured=True)[1]
+     except (AttributeError, TypeError, ValueError, OverflowError, OSError):
+         return HttpError(f"{unconfirmed} (unreadable post record)")
+     if "error" not in post:
+diff --git a/src/rsrc/checks.py b/src/rsrc/checks.py
+index dfcb906..d1b2374 100644
+--- a/src/rsrc/checks.py
++++ b/src/rsrc/checks.py
+@@ -35,13 +35,17 @@ def is_block_page(title, text) -> bool:
+     return any(marker in haystack for marker in BLOCK_MARKERS)
+ 
+ 
+-def screen_read(item, requested_id, *, case_insensitive=False):
++def screen_read(item, requested_id, *, case_insensitive=False, structured=False):
+     """Screen a single-resource read.
+ 
+     Returns (item, None) if the item passes, else (None, {"url", "reason"}) with reason
+     "blocked_page" (checked first) or "url_mismatch".
++
++    `structured`: the item was parsed from a JSON API answer, not a page, so its text is the
++    author's own and a marker phrase in it ("Access Denied" quoted in a post) proves nothing.
++    Only the ID match applies.
+     """
+-    if is_block_page(item.get("title"), item.get("text")):
++    if not structured and is_block_page(item.get("title"), item.get("text")):
+         return None, {"url": item.get("url"), "reason": "blocked_page"}
+     returned = "" if item.get("id") is None else str(item["id"])
+     requested = "" if requested_id is None else str(requested_id)
+diff --git a/tests/test_x.py b/tests/test_x.py
+index 792d9d7..68b83ff 100644
+--- a/tests/test_x.py
++++ b/tests/test_x.py
+@@ -429,12 +429,13 @@ def test_read_rejects_a_post_whose_id_differs_from_the_request(run, arg):
+     assert env["meta"]["rejected"] == [{"url": f"https://x.com/bkdgiffug/status/{POST}", "reason": "url_mismatch"}]
+ 
+ 
+-def test_read_rejects_a_login_wall(run):
++def test_read_keeps_a_post_quoting_a_block_phrase(run):
+     status = load("x_fx_status.json")
+-    status["status"]["text"] = "Log in to continue"
++    status["status"]["text"] = '"Access Denied" -> "Whoops! Not allowed"'
+     code, env, _ = run(["read", POST], FakeTransport(fx=[(200, status)]))
+-    assert code == 1 and env["error"]["code"] == "blocked"
+-    assert env["meta"]["rejected"][0]["reason"] == "blocked_page"
++    assert code == 0 and env["error"] is None
++    assert env["items"][0]["text"] == '"Access Denied" -> "Whoops! Not allowed"'
++    assert not env["meta"].get("rejected")
+ 
+ 
+ def test_read_falls_back_to_syndication(run):
+diff --git a/tests/test_x_thread.py b/tests/test_x_thread.py
+index 73f3b01..879f13c 100644
+--- a/tests/test_x_thread.py
++++ b/tests/test_x_thread.py
+@@ -203,15 +203,14 @@ def test_thread_tombstone_is_not_a_missing_post_when_syndication_still_has_it(ru
+     assert "the post exists" in result["error"]["message"]
+ 
+ 
+-def test_thread_rejects_a_login_page_in_place_of_the_requested_post(run_x):
++def test_thread_keeps_a_post_quoting_a_block_phrase(run_x):
+     data = load("x_fx_thread_single.json")
+     post = data["status"]["id"]
+     for status in (data["status"], data["thread"][0]):
+         status["text"] = "Log in to continue"
+         status["raw_text"] = {"text": "Log in to continue", "facets": []}
+     code, result, _ = run_x(["thread", post], FakeWeb(fx=[(200, data)]))
+-    assert code == 1 and not result["items"] and result["error"]["code"] == "blocked"
+-    assert result["meta"]["rejected"][0]["reason"] == "blocked_page"
++    assert code == 0 and result["error"] is None and result["items"]
+ 
+ 
+ def test_thread_404_is_not_found_once_the_post_routes_agree_it_is_missing(run_x):
+@@ -243,7 +242,6 @@ def test_thread_404_for_a_post_that_exists_is_an_upstream_error(run_x):
+ 
+ @pytest.mark.parametrize("change, detail", [
+     ({"id": "1917421753820930420"}, "different page"),
+-    ({"text": "Log in to continue"}, "different page"),
+     ({"created_timestamp": "unknown"}, "unreadable post record"),
+ ])
+ def test_thread_404_trusts_only_a_readable_record_of_the_requested_post(run_x, change, detail):
