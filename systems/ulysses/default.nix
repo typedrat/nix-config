@@ -240,15 +240,24 @@ in {
   # for the hangs that trip none of the detectors above.
   systemd.settings.Manager.RuntimeWatchdogSec = "60s";
 
+  # The onboard RTL8126 sits behind the chipset switch, so its PCI bus number,
+  # and with it the predictable enpXs0 name, shifts whenever an NVMe drive is
+  # added to or removed from a chipset-attached M.2 slot. The bridge port
+  # profile matches by name, so the name is pinned to the MAC instead.
+  systemd.network.links."10-lan0" = {
+    matchConfig.PermanentMACAddress = "fc:9d:05:24:df:fd";
+    linkConfig.Name = "lan0";
+  };
+
   rat = {
     # Networking
     networking = {
       networkManager.enable = true;
-      # For 86Box's TAP networking. The MAC is enp5s0's own, so the router
-      # keeps handing out the same addresses.
+      # For 86Box's TAP networking. The MAC is the wired port's own, so the
+      # router keeps handing out the same addresses.
       bridge = {
         enable = true;
-        interface = "enp5s0";
+        interface = "lan0";
         macAddress = "fc:9d:05:24:df:fd";
       };
       tailscale = {
