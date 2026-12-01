@@ -39,6 +39,8 @@ in {
       no-find-root = ./awilliams/ai/rules/no-find-root.md;
     };
     cli.ai.skills.research-sources = "${pkgs.research-sources}/share/research-sources/skill";
+    cli.ai.skills.worktrunk = "${pkgs.worktrunk}/share/skills/worktrunk/worktrunk";
+    cli.ai.skills.wt-switch-create = "${pkgs.worktrunk}/share/skills/worktrunk/wt-switch-create";
     cli.ai.opencode.settings.permissions = [
       {
         action = "external_directory";

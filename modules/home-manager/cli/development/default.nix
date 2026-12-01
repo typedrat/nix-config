@@ -21,6 +21,7 @@ in {
     ./languages.nix
     ./nix-tools.nix
     ./profiling.nix
+    ./worktrunk.nix
   ];
 
   config = modules.mkIf (cliCfg.enable && cliCfg.development.enable) {
