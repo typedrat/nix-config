@@ -3,14 +3,14 @@
   stdenv,
   lib,
 }: let
-  fileId = "4797584";
+  fileId = "5324497";
 in
   (inputs.firefox-addons.lib.${stdenv.hostPlatform.system}.buildFirefoxXpiAddon rec {
     pname = "ttv_lol_pro";
-    version = "2.6.2";
+    version = "2.6.3";
     addonId = "{76ef94a4-e3d0-4c6f-961a-d38a429a332b}";
     url = "https://addons.mozilla.org/firefox/downloads/file/${fileId}/${pname}-${version}.xpi";
-    sha256 = "sha256-1eMt+1HOBQ/EIhctezru5KpLGOYPaHg7VW5b8053EP4=";
+    sha256 = "sha256-rP0vpHbHGoBee4HyKycDIY9QJOIzjkith8ZKP5N/Wj0=";
 
     meta = {
       description = "TTV LOL PRO removes most livestream ads from Twitch.";
