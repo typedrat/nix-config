@@ -30,6 +30,16 @@ in {
       brscan4.enable = true;
     };
 
+    # The sane module refuses any extra backend without passthru.saneBackendNames,
+    # and nixpkgs' brscan4 does not set it yet. It installs libsane-brother4.
+    nixpkgs.overlays = [
+      (_: prev: {
+        brscan4 = prev.brscan4.overrideAttrs (old: {
+          passthru = (old.passthru or {}) // {saneBackendNames = ["brother4"];};
+        });
+      })
+    ];
+
     # Brother's udev rule only tags the device with libsane_matched, leaving the
     # ACL that sane's own rule then grants to "scanner" as the sole thing that
     # opens it; "lp" covers the printer half of the same device.
