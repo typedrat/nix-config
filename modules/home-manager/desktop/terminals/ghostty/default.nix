@@ -45,6 +45,13 @@ in {
         # window at all, overriding the compositor's own blur settings.
         background-blur = true;
         keybind = "shift+enter=text:\\x1b\\r";
+        # The kernel counts a thread blocked in io_uring_enter with requests
+        # in flight as waiting on IO, and Ghostty's io_uring loop always has
+        # a pty read pending. That holds system-wide IO pressure
+        # (/proc/pressure/io) above 80% while Ghostty is open, and programs
+        # that back off under IO pressure, such as Steam's Fossilize shader
+        # compiler, throttle themselves to a single paused-and-resumed worker.
+        async-backend = "epoll";
       };
     };
 
