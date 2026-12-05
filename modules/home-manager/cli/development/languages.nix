@@ -145,10 +145,13 @@ in {
             ".config/npm"
             ".local/share/pnpm"
             ".local/state/pnpm"
+            # Shares a dataset with ~/Development so pnpm can block-clone
+            # packages into checkouts instead of copying them.
+            ".cache/pnpm"
           ];
         };
       }
-      {${cacheRoot}.directories = [".cache/ms-playwright" ".cache/cargo" ".cache/turbo" ".cache/pnpm"];}
+      {${cacheRoot}.directories = [".cache/ms-playwright" ".cache/cargo" ".cache/turbo"];}
     ]);
 
     # Build caches otherwise land inside each checkout, where they churn the
