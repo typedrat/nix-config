@@ -20,6 +20,17 @@ in {
       settings = {
         skip-shell-integration-prompt = true;
         skip-commit-generation-prompt = true;
+
+        projects."github.com/synapdeck/synapdeck" = {
+          worktree-path = ".worktrees/{{ branch | replace('typedrat/', '') | sanitize }}";
+          # An alias rather than a hook: re-running `gs branch track` on an
+          # already-tracked branch resets its base and flattens the stack.
+          aliases.create = ''
+            git branch typedrat/{{ args[0] }} {{ base | default(default_branch) }} &&
+            gs branch track typedrat/{{ args[0] }} --base {{ base | default(default_branch) }} --no-prompt &&
+            wt switch typedrat/{{ args[0] }}
+          '';
+        };
       };
     };
 
