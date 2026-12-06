@@ -46,27 +46,12 @@ in {
 
   # --- Boot ---
 
-  boot.kernelPackages = let
-    # 7.3 already carries the 128-bit integer types patch, so applying it
-    # again fails, but nixpkgs still lists it for xanmod's main line.
-    alreadyApplied = p:
-      p.name
-      == "tools-add-128-bit-integer-types-for-aarch64"
-      && lib.versionAtLeast pkgs.linux_xanmod_latest.version "7.3";
-    kernel = pkgs.linux_xanmod_latest.override {
-      kernelPatches = lib.filter (p: !alreadyApplied p) pkgs.linux_xanmod_latest.kernelPatches;
-    };
-  in
-    (pkgs.linuxPackagesFor kernel).extend zfsLinux73Compat;
-  # The VMM7100 in the USB-C to HDMI adapter feeding the AVR reports CEC
-  # events without ever setting DP_CEC_IRQ, so without this every CEC
-  # transmit times out and no logical address is ever claimed.
-  boot.kernelPatches = [
-    {
-      name = "dp-cec-irq-without-esi1";
-      patch = ./kernel/dp-cec-irq-without-esi1.patch;
-    }
-  ];
+  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest.extend zfsLinux73Compat;
+  # HDMI-CEC through the VMM7100 USB-C to HDMI adapter needs
+  # ./kernel/dp-cec-irq-without-esi1.patch: the adapter never sets DP_CEC_IRQ,
+  # so every CEC transmit times out. It is left out because it forces a local
+  # kernel build; to use CEC, add it to boot.kernelPatches and enable
+  # rat.hardware.cec.
   boot.binfmt.emulatedSystems = ["aarch64-linux"];
   boot.supportedFilesystems = ["ntfs"];
   # Prevent hwinfo/nixos-facter from misdetecting as laptop (battery module loaded = laptop heuristic)
@@ -317,7 +302,6 @@ in {
         alsaDevice = "alsa_card.pci-0000_01_00.1";
         pcInput = "BD";
       };
-      cec.enable = true;
       securityKey.enable = true;
       usbmuxd.enable = true;
       omnircm.enable = true;
