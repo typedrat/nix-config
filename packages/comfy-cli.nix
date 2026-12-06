@@ -4,9 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
 }: let
-  # posthog is marked broken against mcp 2, which nixpkgs now defaults to; it
-  # has no use for mcp itself, so build the closure on mcp 1.
-  pythonPkgs = python3.pkgs.overrideScope (final: _prev: {mcp = final.mcp_1;});
+  pythonPkgs = python3.pkgs;
 in
   pythonPkgs.buildPythonApplication rec {
     pname = "comfy-cli";
@@ -75,8 +73,10 @@ in
     ];
 
     # blake3 is a declared dependency nothing in the tree imports, so the
-    # >=1.0.9 floor buys nothing over nixpkgs' 1.0.8.
-    pythonRelaxDeps = ["blake3" "mixpanel" "semver"];
+    # >=1.0.9 floor buys nothing over nixpkgs' 1.0.8. posthog is capped below 8,
+    # but 8's breaking changes leave the constructor, capture(), flush() and
+    # join() that tracking.py uses as they were.
+    pythonRelaxDeps = ["blake3" "mixpanel" "posthog" "semver"];
 
     postFixup = ''
       rm $out/bin/comfy-cli $out/bin/comfycli
