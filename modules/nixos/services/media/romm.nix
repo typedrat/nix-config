@@ -141,6 +141,7 @@ in {
           ROMM_SESSION_SECURE_COOKIE = "true";
           TZ = "UTC";
           LOGLEVEL = "INFO";
+          SCAN_TIMEOUT = "86400";
         };
       };
 
