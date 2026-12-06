@@ -38,6 +38,24 @@
       flake = false;
     };
 
+    # claude-code: 2.1.332 -> 2.1.333 (NixOS/nixpkgs#595974)
+    nixpkgs-patch-595974 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/595974.diff";
+      flake = false;
+    };
+
+    # claude-code: 2.1.333 -> 2.1.334 (NixOS/nixpkgs#596450)
+    nixpkgs-patch-596450 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/596450.diff";
+      flake = false;
+    };
+
+    # claude-code: 2.1.334 -> 2.1.336 (NixOS/nixpkgs#597371)
+    nixpkgs-patch-597371 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/597371.diff";
+      flake = false;
+    };
+
     #endregion
 
     #region home-manager patches
