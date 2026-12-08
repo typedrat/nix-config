@@ -216,7 +216,6 @@
             metamask
             offline-qr-code-generator
             react-devtools
-            return-youtube-dislikes
             sponsorblock
             stylus
             ublock-origin
