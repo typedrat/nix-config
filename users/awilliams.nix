@@ -271,6 +271,23 @@ in {
 
     mime = {
       enable = true;
+      associations.added = lib.genAttrs [
+        "image/jpeg"
+        "image/png"
+        "image/gif"
+        "image/tiff"
+        "image/webp"
+        "image/heif"
+        "image/heic"
+        "image/jxl"
+        "image/jp2"
+        "image/svg+xml"
+        "image/x-exr"
+        "image/x-pcx"
+        "image/x-portable-bitmap"
+        "image/x-portable-graymap"
+        "image/x-portable-pixmap"
+      ] (_: "org.libvips.vipsdisp.desktop");
       defaultApplications = {
         "inode/directory" = "org.kde.dolphin.desktop";
 

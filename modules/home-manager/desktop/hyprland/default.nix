@@ -100,6 +100,7 @@ in {
         libsForQt5.qt5ct
         kdePackages.qt6ct
         nomacs-qt6
+        vipsdisp
         kdePackages.okular
         kdePackages.dolphin
         kdePackages.ark
