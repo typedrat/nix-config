@@ -12,8 +12,8 @@
   xrandr,
   nix-update-script,
 }: let
-  # Capture and encoding run in gst-launch-1.0 child processes, so everything
-  # GStreamer needs is resolved at runtime through the wrapper's environment.
+  # GStreamer is linked in, but it finds its plugins at runtime through the
+  # wrapper's environment.
   gstPlugins = with gst_all_1; [
     gstreamer
     gst-plugins-base
@@ -39,7 +39,6 @@ in
 
     subPackages = [
       "cmd/doubletake"
-      "cmd/doubletake-ctl"
       "cmd/doubletake-test-receiver"
     ];
 
@@ -51,7 +50,11 @@ in
       "-w"
     ];
 
-    buildInputs = [fdk_aac];
+    buildInputs = [
+      fdk_aac
+      gst_all_1.gstreamer
+      gst_all_1.gst-plugins-base
+    ];
 
     nativeBuildInputs = [
       makeBinaryWrapper
@@ -67,7 +70,7 @@ in
 
     postFixup = ''
       wrapProgram $out/bin/doubletake \
-        --prefix PATH : ${lib.makeBinPath [gst_all_1.gstreamer pulseaudio xrandr]} \
+        --prefix PATH : ${lib.makeBinPath [pulseaudio xrandr]} \
         --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gstPlugins}
     '';
 
