@@ -7,16 +7,16 @@
 # go.mod requires a newer toolchain than the default buildGoModule's.
 buildGoLatestModule rec {
   pname = "tailsocks";
-  version = "1.6.5";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "ItalyPaleAle";
     repo = "tailsocks";
     rev = "v${version}";
-    hash = "sha256-BQLYdpct1XrF3gbgL8Y94S7RYkVWARR0AMImbAjh27o=";
+    hash = "sha256-9Dkirip/zHQz9z8rV6HRWQIPtEg483nBfb7IWkgZ1TM=";
   };
 
-  vendorHash = "sha256-nrnCP+lZMUOjKRRENTbwuLiLsEpaiKzPctW+1qbB93k=";
+  vendorHash = "sha256-0/lIf6uIxTUCcYENoILdbggor8PKG7iPXpcbOrxgLkU=";
 
   ldflags = [
     "-s"
