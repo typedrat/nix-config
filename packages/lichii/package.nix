@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  applyPatches,
   fetchFromGitHub,
   fetchurl,
   cmake,
@@ -57,6 +58,22 @@
     repo = "zstd";
     rev = "33618c89e511637f8a6ef955b3501766d71feb53";
     hash = "sha256-UP99PUq8N+fmU972Jxim4f9u//T+4hRW+wuTZzWg3uI=";
+  };
+
+  # The Mod Store's archive reader links these as static in-tree targets,
+  # and its CMake reads xz's source tree directly.
+  xz-src = fetchFromGitHub {
+    owner = "tukaani-project";
+    repo = "xz";
+    tag = "v5.8.5";
+    hash = "sha256-U9Myb4COYBFEGyBrJcl7OG6PA7keKi+5kFFKr9vIb8U=";
+  };
+
+  libarchive-src = fetchFromGitHub {
+    owner = "libarchive";
+    repo = "libarchive";
+    tag = "v3.8.11";
+    hash = "sha256-jkcTcc5w2mENlQIjgpcM1fJ7r9yGEJY7X6129nVuypQ=";
   };
 
   reshade = fetchFromGitHub {
@@ -166,7 +183,15 @@ in
       ++ [(lib.cmakeFeature "zstd_CUSTOM_DIR" "${zstd-pinned}")]
       ++ bundledSource "zbic" zbic
       ++ bundledSource "xxhash" xxhash.src
-      ++ bundledSource "reshade" reshade;
+      ++ bundledSource "reshade" reshade
+      ++ bundledSource "xz" xz-src
+      # A custom directory skips the patches CPMUtil would apply to its own
+      # download.
+      ++ bundledSource "LibArchive" (applyPatches {
+        name = "libarchive-patched";
+        src = libarchive-src;
+        patches = ["${finalAttrs.src}/.patch/libarchive/0001-7zip-dictionary-limit.patch"];
+      });
 
     # The CLI and room server keep Eden's binary names, which collide with
     # Eden's own when both are installed.
