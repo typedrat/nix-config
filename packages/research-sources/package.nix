@@ -11,14 +11,14 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "research-sources";
-  version = "0.2.0";
+  version = "0.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SamuelZ12";
     repo = "research-sources";
     rev = "v${version}";
-    hash = "sha256-Zybvk+HchEDnDPMTmbB/I18hYdHu+Uw5qkmmJZLZ+wY=";
+    hash = "sha256-7WhNeqi3DT55GQrsaygd9Is3W+hbe2VTvZv54UuqRtM=";
   };
 
   # The login-wall phrase screen also ran on X posts parsed from FxTwitter's
