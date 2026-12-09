@@ -8,14 +8,14 @@
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "ocp-gordon";
-  version = "0.3.1";
+  version = "0.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gongfan99";
     repo = "ocp_gordon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3WyyrjVPhAXbGyhYwfJDpkhNxz8DR8echX54aEFXaRA=";
+    hash = "sha256-wguWOETGRDPpM10ClkD56pTnGv7AYq4GvYn2TJTcqiU=";
   };
 
   # setuptools_scm derives the version from git metadata that the tarball drops.
