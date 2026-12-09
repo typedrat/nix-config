@@ -26,16 +26,16 @@
 in
   buildGoModule (finalAttrs: {
     pname = "doubletake";
-    version = "0.6.0";
+    version = "0.7.0";
 
     src = fetchFromGitHub {
       owner = "omarroth";
       repo = "doubletake";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-GPR+6r1yMNvLOaGPBm6msz5NTUGyxn6JqhC6YsAfboE=";
+      hash = "sha256-X2fQQxiel4IYOGaRNG0cS6XwXAzZkJ72tu0q6hlHVhU=";
     };
 
-    vendorHash = "sha256-cgvY9MVGe8I3g3Ni2sGucTY6YCyPJ2YnoxxUaYfl1E4=";
+    vendorHash = "sha256-XOUpy/2uNOSMgAmxc7ZcjXWKn90Owswm+buAoZSaE54=";
 
     subPackages = [
       "cmd/doubletake"
