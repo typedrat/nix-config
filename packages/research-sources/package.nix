@@ -21,10 +21,6 @@ python3Packages.buildPythonApplication rec {
     hash = "sha256-7WhNeqi3DT55GQrsaygd9Is3W+hbe2VTvZv54UuqRtM=";
   };
 
-  # The login-wall phrase screen also ran on X posts parsed from FxTwitter's
-  # JSON, so a post quoting "Access Denied" was rejected as a block page.
-  patches = [./x-structured-block-check.patch];
-
   build-system = [python3Packages.uv-build];
 
   # The pin is a guard for upstream's own release pipeline, not an API floor.
