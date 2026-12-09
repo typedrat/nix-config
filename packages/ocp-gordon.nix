@@ -8,14 +8,14 @@
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "ocp-gordon";
-  version = "0.4.0";
+  version = "0.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gongfan99";
     repo = "ocp_gordon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wguWOETGRDPpM10ClkD56pTnGv7AYq4GvYn2TJTcqiU=";
+    hash = "sha256-3WyyrjVPhAXbGyhYwfJDpkhNxz8DR8echX54aEFXaRA=";
   };
 
   # setuptools_scm derives the version from git metadata that the tarball drops.
@@ -47,8 +47,11 @@ python3Packages.buildPythonPackage (finalAttrs: {
   ];
 
   # Without --flake, nix-update resolves this file to its store path and then
-  # fails to `git diff` it against the working tree.
-  passthru.updateScript = nix-update-script {extraArgs = ["--flake"];};
+  # fails to `git diff` it against the working tree. 0.4 ports to nanocct's
+  # OpenCASCADE bindings, which build123d (requiring ocp_gordon < 0.4) does not use.
+  passthru.updateScript = nix-update-script {
+    extraArgs = ["--flake" "--version-regex" "v(0\\.3\\..*)"];
+  };
 
   meta = {
     description = "Gordon surface interpolation with B-splines on OpenCASCADE geometry";
