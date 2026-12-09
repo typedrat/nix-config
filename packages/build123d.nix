@@ -41,7 +41,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
   # class in the sandbox even though only one of its tests reads the file.
   postPatch = ''
     substituteInPlace tests/test_importers.py \
-      --replace-fail "urllib.request.urlretrieve(url, file_path)" "pass"
+      --replace-fail "lambda: download(url)" 'lambda: b""'
   '';
 
   dependencies =
@@ -82,6 +82,9 @@ python3Packages.buildPythonPackage (finalAttrs: {
     # Fetches a NIST STEP archive itself rather than in setUpClass, so the
     # stub above doesn't cover it.
     "test_unnamed_component"
+    # Runs examples/clock.py, whose bold Text dies without a traceback when
+    # the sandbox offers no fontconfig configuration.
+    "test_clock"
   ];
 
   disabledTestPaths = [
