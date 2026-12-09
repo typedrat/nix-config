@@ -17,14 +17,14 @@
 in
   pythonPkgs.buildPythonApplication rec {
     pname = "printguard";
-    version = "3.0.1";
+    version = "3.1.0";
     pyproject = true;
 
     src = fetchFromGitHub {
       owner = "oliverbravery";
       repo = "PrintGuard";
       tag = "v${version}";
-      hash = "sha256-LjNo9N0TnfDBBQX98VW7/g/n1Kk0gnBOhXv4lgG/ujM=";
+      hash = "sha256-6ouIyLxvnEiyrjk13W+ZkbFshRLtyK75iw6tjtWVjq0=";
     };
 
     frontend = buildNpmPackage {
@@ -33,7 +33,7 @@ in
 
       sourceRoot = "${src.name}/web";
 
-      npmDepsHash = "sha256-UP1txfpYn4DkWQlT4CmPMC84gPkdhxf17Q4CZ2JGrbE=";
+      npmDepsHash = "sha256-pDpq1qlQ7SIRMTj3jzLV9nJhpeS8sIhdTWOJ19jPZ9A=";
 
       installPhase = ''
         runHook preInstall
