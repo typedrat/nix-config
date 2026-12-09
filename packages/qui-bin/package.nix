@@ -11,24 +11,24 @@
   gnugrep,
   coreutils,
 }: let
-  version = "1.36.1";
+  version = "1.37.0";
 
   sources = {
     x86_64-linux = fetchurl {
       url = "https://github.com/autobrr/qui/releases/download/v${version}/qui_${version}_linux_x86_64.tar.gz";
-      hash = "sha256-pWJ7SM9Il43xqPJNJ0Sp4nB2d6hWXs8J9JGmsZWr9xE=";
+      hash = "sha256-GJGTzAFaHNAm4Zyb7rVdyZGD7OE7VW1dLdsYu29mhMg=";
     };
     aarch64-linux = fetchurl {
       url = "https://github.com/autobrr/qui/releases/download/v${version}/qui_${version}_linux_arm64.tar.gz";
-      hash = "sha256-m52H1+04/xoDsaHwJlM/+khcxmLYo5pj/AxQRy4As+w=";
+      hash = "sha256-F1HXNv5Ut4AWcZG+VAk80RIEzkqJ+kNt8+O26/18k+w=";
     };
     armv7l-linux = fetchurl {
       url = "https://github.com/autobrr/qui/releases/download/v${version}/qui_${version}_linux_arm.tar.gz";
-      hash = "sha256-qtizYtZ+otFkYym1mrmaqfwqtmmx2pD3flTgsslgyBw=";
+      hash = "sha256-h4lMFy/nnBDw/Z3HHLVKl2YTuOOKucI86t6BWSrgE1Q=";
     };
     aarch64-darwin = fetchurl {
       url = "https://github.com/autobrr/qui/releases/download/v${version}/qui_${version}_darwin_arm64.tar.gz";
-      hash = "sha256-8wTFixumBMJbT7yeEEh/7bcSgpVcUXGh0w9eXoim018=";
+      hash = "sha256-PprcVfPfwVFrZn3HeyydvIc4XSI/S8BhF5dkXfKXHsI=";
     };
   };
 in
