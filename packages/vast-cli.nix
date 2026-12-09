@@ -6,14 +6,14 @@
 }:
 python3.pkgs.buildPythonApplication rec {
   pname = "vast-cli";
-  version = "1.11.2";
+  version = "1.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vast-ai";
     repo = "vast-cli";
     tag = "v${version}";
-    hash = "sha256-uyXe0gaTNKI2JSe+eB8LPV6X86dw3IomnTZ+Lp1edJg=";
+    hash = "sha256-9d3qDYKJh94tl3vqw8m7sfALXwxXvvXyGHbwP4JMOtY=";
   };
 
   build-system = with python3.pkgs; [
