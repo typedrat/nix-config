@@ -36,7 +36,6 @@
   ffmpeg-headless,
   boost,
   fmt,
-  magic-enum,
   robin-map,
   xxhash,
   vulkan-memory-allocator,
@@ -138,7 +137,9 @@ in
       ffmpeg-headless
       boost
       fmt
-      magic-enum
+      # Left out so CMake falls back to the vendored magic_enum 0.9: 0.10 turns
+      # named values outside the reflected range, such as PM4ItOpcode's
+      # 0x80-0x9d, into a static assertion failure.
       robin-map
       xxhash
       vulkan-memory-allocator

@@ -3,34 +3,7 @@
   config,
   pkgs,
   ...
-}: let
-  zfsModule = config.rat.zfs.package.kernelModuleAttribute;
-
-  # The MT7927 needs 7.2 or newer, which rules out xanmod's LTS line, and no
-  # ZFS release supports 7.3 yet. These are Ubuntu's backports of the 7.3
-  # compat commits on OpenZFS master to 2.4.4 (openzfs/zfs#19032), taken from
-  # zfs-linux 2.4.4-1ubuntu4. META's Linux-Maximum is left alone because the
-  # nixpkgs build asserts it; --enable-linux-experimental lifts the cap instead.
-  # The guard drops the override once nixpkgs moves past 2.4.4.
-  zfsLinux73Compat = _: prev: {
-    ${zfsModule} =
-      if prev.${zfsModule}.version == "2.4.4" && lib.versions.majorMinor prev.kernel.version == "7.3"
-      then
-        prev.${zfsModule}.overrideAttrs (old: {
-          patches =
-            old.patches
-            ++ [
-              ./zfs-linux-7.3/linux-7.3-iops-create-no-flag.patch
-              ./zfs-linux-7.3/linux-7.3-bvec-iter-bi-offset.patch
-              ./zfs-linux-7.3/linux-cpu-feature-enabled.patch
-              ./zfs-linux-7.3/linux-7.3-kthread-init-fs.patch
-            ];
-          configureFlags = old.configureFlags ++ ["--enable-linux-experimental"];
-          meta = old.meta // {broken = false;};
-        })
-      else prev.${zfsModule};
-  };
-in {
+}: {
   imports = [
     ./dell-no-audio
     ./disko-config.nix
@@ -46,7 +19,7 @@ in {
 
   # --- Boot ---
 
-  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest.extend zfsLinux73Compat;
+  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
   # HDMI-CEC through the VMM7100 USB-C to HDMI adapter needs
   # ./kernel/dp-cec-irq-without-esi1.patch: the adapter never sets DP_CEC_IRQ,
   # so every CEC transmit times out. It is left out because it forces a local

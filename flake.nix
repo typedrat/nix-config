@@ -31,31 +31,6 @@
     #region nixpkgs patches
     # Add patches by creating inputs prefixed with "nixpkgs-patch-"
 
-    # zwave-js-server: 3.11.0 -> 3.12.0, for the schema 52 that Home
-    # Assistant 2026.11's zwave_js integration requires (NixOS/nixpkgs#586071)
-    nixpkgs-patch-586071 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/586071.diff";
-      flake = false;
-    };
-
-    # claude-code: 2.1.332 -> 2.1.333 (NixOS/nixpkgs#595974)
-    nixpkgs-patch-595974 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/595974.diff";
-      flake = false;
-    };
-
-    # claude-code: 2.1.333 -> 2.1.334 (NixOS/nixpkgs#596450)
-    nixpkgs-patch-596450 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/596450.diff";
-      flake = false;
-    };
-
-    # claude-code: 2.1.334 -> 2.1.336 (NixOS/nixpkgs#597371)
-    nixpkgs-patch-597371 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/597371.diff";
-      flake = false;
-    };
-
     #endregion
 
     #region home-manager patches
