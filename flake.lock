@@ -462,11 +462,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796818324,
-        "narHash": "sha256-sEBRtw+Q7+CxZ5s0lrFBcHAM3GzfbhEDACZmUW3uU7c=",
+        "lastModified": 1796865286,
+        "narHash": "sha256-9w0b20teSIKdGzFOvq1cL4QKKvQBkEyAjEH9Nc14piU=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "5f30dbbb8dc4efd373a31b917bac289c4b672c51",
+        "rev": "130616a1a3d4d12f9c30c88f87e605aa66f30866",
         "type": "github"
       },
       "original": {
@@ -497,11 +497,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796844069,
-        "narHash": "sha256-3JhoxFj3MNoA11c51kaKMkyxu+/GnvnHu4NBqkS/lGo=",
+        "lastModified": 1796886819,
+        "narHash": "sha256-9aCc+VeDj5kSJCb9up4514N8ItVXDaIXhT95kWrxT5s=",
         "owner": "ilysenko",
         "repo": "codex-desktop-linux",
-        "rev": "4620e3554b4969dd37812182136c6f9876f5db35",
+        "rev": "5658002166b038911181069fbd96a942cd6320c6",
         "type": "github"
       },
       "original": {
@@ -839,11 +839,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1796788972,
-        "narHash": "sha256-1iytXllryyyrfn45WwFtAlEznsbh6Qx53br0viSC2H8=",
+        "lastModified": 1796875381,
+        "narHash": "sha256-w1g/M0gUSm2nHX/qw7r1YpD3B1zLLyMPtPOgoaQ4b24=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "1078dce9f0397341d558818aad5a4c931ce4ce93",
+        "rev": "f028aeaeaf6772febd56bd94579021c5f05aff85",
         "type": "gitlab"
       },
       "original": {
@@ -2643,11 +2643,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1796593993,
-        "narHash": "sha256-ERO4g/HzYNwGTCDuCQ1cwWFWGYprVeoDPrnUgRm5jFE=",
+        "lastModified": 1796862962,
+        "narHash": "sha256-n9qu+l9Jg17z411vKhA66TielQtQVNqksrh4iAwoUYg=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "d5e30e2304ee8edc8e3107d8b7fa97bc1833858d",
+        "rev": "c3d52288eab6bdadab14f658c426727278e8176d",
         "type": "github"
       },
       "original": {
@@ -3831,12 +3831,12 @@
         "terranix": "terranix"
       },
       "locked": {
-        "lastModified": 1796796242,
-        "narHash": "sha256-DkBlFiFOjYoLopT3LE03KEZMjny0HxdNKFClKjkv5jA=",
-        "rev": "6dd0bb8278df62a665de2b243aa2583a87b85016",
-        "revCount": 21258,
+        "lastModified": 1796879708,
+        "narHash": "sha256-K6r0y4ZJvenwmmuwJx0ytpopwyZApCsRBYGygF/DFu4=",
+        "rev": "4a18bd16cb95aa067907fdde8fbbab1bbca62dad",
+        "revCount": 21295,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.21258%2Brev-6dd0bb8278df62a665de2b243aa2583a87b85016/01a2599e-f87f-7ba0-92bd-9084602c1c7a/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.21295%2Brev-4a18bd16cb95aa067907fdde8fbbab1bbca62dad/01a25e8a-dec1-7d71-b0c6-9ed6a3ce2b25/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -4517,11 +4517,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796851838,
-        "narHash": "sha256-MJUrce5yX8crZJeCWriCmWx2KjRMkcW1z0jvgNGBxBU=",
+        "lastModified": 1796880779,
+        "narHash": "sha256-xyGf7ADbT79K0z7s+0+kNwpZ25MVudMAMkECjmmnw98=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "b0dbb6b4c5bf1e5b65eb93d76070d3069fead557",
+        "rev": "5e165c380af6a936a47946555dfd82f8f8f67594",
         "type": "github"
       },
       "original": {
