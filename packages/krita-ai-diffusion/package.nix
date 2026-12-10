@@ -2,18 +2,25 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  nix-update-script,
+  writeShellApplication,
+  curl,
+  jq,
+  gnused,
+  coreutils,
+  nix-prefetch-git,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "krita-ai-diffusion";
-  version = "1.54.0-pre";
+  version = "2.0.0-beta";
 
+  # Pinned by commit: upstream moves pre-release tags to new commits without
+  # changing the version.
   src = fetchFromGitHub {
     owner = "Acly";
     repo = "krita-ai-diffusion";
-    tag = "v${finalAttrs.version}";
+    rev = "9599f4ff88abee9b6512559684d8e2a0a7abc113";
     fetchSubmodules = true;
-    hash = "sha256-8YtWtgHmeeEekfW89ryWA/nnj6hLn2Drmv6XATmwg/Q=";
+    hash = "sha256-h5kguJY1302m5yz3105ERUxpagjaNnTONQorcJXJefE=";
   };
 
   dontBuild = true;
@@ -28,7 +35,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = nix-update-script {extraArgs = ["--flake"];};
+  passthru.updateScript = lib.getExe (writeShellApplication {
+    name = "krita-ai-diffusion-update";
+    runtimeInputs = [
+      curl
+      jq
+      gnused
+      coreutils
+      nix-prefetch-git
+    ];
+    text = builtins.readFile ./update.sh;
+  });
 
   meta = {
     description = "Generative AI for Krita - image generation plugin using ComfyUI as backend";
