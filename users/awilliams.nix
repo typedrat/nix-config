@@ -35,6 +35,7 @@ in {
     cli.enable = true;
     cli.ai.context = ./awilliams/ai/context.md;
     cli.ai.rules = {
+      nix-build-logged = ./awilliams/ai/rules/nix-build-logged.md;
       no-find-root = ./awilliams/ai/rules/no-find-root.md;
     };
     cli.ai.skills.research-sources = "${pkgs.research-sources}/share/research-sources/skill";
