@@ -89,6 +89,30 @@ The rebuild apps automatically:
 
 **Tip**: Use `--build-host iserlohn` to offload builds to the remote server, which is often faster than building locally. Remember to use `--` before the flag to pass it to nixos-rebuild rather than `nix run`.
 
+### Watchable Builds
+
+When an agent runs a nix command that builds derivations (`nix build`, `nix
+flake check`, a system toplevel), it uses `scripts/nix-build-logged.sh` in
+place of `nix`, so the user can follow the build with nom from another
+terminal:
+
+```bash
+scripts/nix-build-logged.sh build .#nixosConfigurations.ulysses.config.system.build.toplevel --no-link
+
+# In the user's terminal: the newest log, or a named one when several builds run
+scripts/watch-nix-build.sh
+scripts/watch-nix-build.sh "$XDG_RUNTIME_DIR/nix-build-logs/<log>.json"
+```
+
+`nix-build-logged.sh` passes its arguments through to `nix`, writes progress as
+internal JSON to `$XDG_RUNTIME_DIR/nix-build-logs/` (RAM-backed), and keeps
+nix's stdout and exit status. On failure it prints nix's error messages; the
+log file it names has the rest. When a build will take more than a minute, tell
+the user they can run `scripts/watch-nix-build.sh`.
+
+Not needed for `nix run .#switch` / `.#boot`, which already pipe through nom,
+or for evaluation-only commands (`nix eval`, `nix flake metadata`).
+
 ### GitHub Actions Workflows
 
 GitHub Actions workflows are generated from Nix configuration in `flake/github-actions.nix`:
