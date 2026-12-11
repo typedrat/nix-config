@@ -8,14 +8,14 @@
 in
   pythonPkgs.buildPythonApplication rec {
     pname = "comfy-cli";
-    version = "1.29.0";
+    version = "1.30.0";
     pyproject = true;
 
     src = fetchFromGitHub {
       owner = "Comfy-Org";
       repo = "comfy-cli";
       rev = "v${version}";
-      hash = "sha256-C0zTZpXEy8cgeDlzVpc1Vu3vRNrJI9qopatdmJmfwF4=";
+      hash = "sha256-8NpuAfzO3FhW4qD1PIg23MWdHeBjue2n+jQxb92VwUU=";
     };
 
     nativeBuildInputs = with pythonPkgs; [
