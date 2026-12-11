@@ -8,14 +8,14 @@
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "ocpsvg";
-  version = "0.7.0";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "snoyer";
     repo = "ocpsvg";
     tag = finalAttrs.version;
-    hash = "sha256-SlDYWFc8MfnraArCGtlJrKHnEm+j09bMmQCbeDMjJ6A=";
+    hash = "sha256-qL/owmOfF7CBOVizTqpfgMFTrnBG2U2WxFn32GrFxI4=";
   };
 
   build-system = with python3Packages; [
