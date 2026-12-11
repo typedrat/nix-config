@@ -8,14 +8,14 @@
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "ocpsvg";
-  version = "0.8.0";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "snoyer";
     repo = "ocpsvg";
     tag = finalAttrs.version;
-    hash = "sha256-qL/owmOfF7CBOVizTqpfgMFTrnBG2U2WxFn32GrFxI4=";
+    hash = "sha256-SlDYWFc8MfnraArCGtlJrKHnEm+j09bMmQCbeDMjJ6A=";
   };
 
   build-system = with python3Packages; [
@@ -40,8 +40,11 @@ python3Packages.buildPythonPackage (finalAttrs: {
   ];
 
   # Without --flake, nix-update resolves this file to its store path and then
-  # fails to `git diff` it against the working tree.
-  passthru.updateScript = nix-update-script {extraArgs = ["--flake"];};
+  # fails to `git diff` it against the working tree. 0.8 ports to nanocct's
+  # OpenCASCADE bindings, which build123d (requiring ocpsvg < 0.8) does not use.
+  passthru.updateScript = nix-update-script {
+    extraArgs = ["--flake" "--version-regex" "(0\\.7\\..*)"];
+  };
 
   meta = {
     description = "SVG to OpenCASCADE geometry conversion";
