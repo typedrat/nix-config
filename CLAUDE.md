@@ -106,7 +106,9 @@ scripts/watch-nix-build.sh "$XDG_RUNTIME_DIR/nix-build-logs/<log>.json"
 
 `nix-build-logged.sh` passes its arguments through to `nix`, writes progress as
 internal JSON to `$XDG_RUNTIME_DIR/nix-build-logs/` (RAM-backed), and keeps
-nix's stdout and exit status. On failure it prints nix's error messages; the
+nix's stdout and exit status. While the build runs, a `.pid` file beside the log
+names the logging process; the watcher follows that one build and exits with
+nom's final summary when it ends. On failure it prints nix's error messages; the
 log file it names has the rest. When a build will take more than a minute, tell
 the user they can run `scripts/watch-nix-build.sh`.
 

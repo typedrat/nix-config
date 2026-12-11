@@ -5,8 +5,9 @@
 # Usage: scripts/watch-nix-build.sh [log file]
 #
 # The log replays from its start, so nom shows the complete build even when
-# attached partway through. tail never closes the pipe, so nom keeps showing
-# the final state after the build ends; stop it with Ctrl-C.
+# attached partway through. Following stops when the build's nix-build-logged.sh
+# process exits, so nom prints its final summary and exits with it; a finished
+# build is replayed once.
 
 set -euo pipefail
 
@@ -18,5 +19,24 @@ if [[ ! -e $log_file ]]; then
   exit 1
 fi
 
-# -F follows latest.json to the next build when the link moves.
-tail -n +1 -F "$log_file" | nom --json
+# Resolve latest.json now: the watcher belongs to one build, and the link moves
+# when the next one starts.
+log_file="$(realpath -- "$log_file")"
+pid_file="${log_file%.json}.pid"
+
+build_pid=""
+if [[ -r $pid_file ]]; then
+  build_pid="$(<"$pid_file")"
+  # A pidfile from a killed run can name a PID since reused by another process.
+  if ! tr '\0' ' ' <"/proc/$build_pid/cmdline" 2>/dev/null | grep -q 'nix-build-logged'; then
+    build_pid=""
+  fi
+fi
+
+if [[ -n $build_pid ]]; then
+  # tail reads what remains in the file after the process exits, then closes
+  # the pipe, which ends nom.
+  tail -n +1 -f --pid="$build_pid" "$log_file" | nom --json
+else
+  nom --json <"$log_file"
+fi

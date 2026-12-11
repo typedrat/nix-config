@@ -7,9 +7,11 @@
 #
 # Logs go to $XDG_RUNTIME_DIR/nix-build-logs (a RAM-backed tmpfs), falling
 # back to $TMPDIR or /tmp where there is no runtime directory. latest.json
-# points at the newest log, and only the most recent 20 are kept. Stdout and
-# the exit status are nix's own; on failure, nix's error messages are printed
-# to stderr.
+# points at the newest log, and only the most recent 20 are kept. While the
+# build runs, a pidfile beside the log (the same name with .pid) holds this
+# script's PID, which tells the watcher when to stop following. Stdout and the
+# exit status are nix's own; on failure, nix's error messages are printed to
+# stderr.
 
 set -euo pipefail
 
@@ -24,6 +26,9 @@ fi
 mkdir -p "$log_directory"
 log_file="$log_directory/$(date +%Y%m%d-%H%M%S)-$$.json"
 : >"$log_file"
+pid_file="${log_file%.json}.pid"
+echo "$$" >"$pid_file"
+trap 'rm -f -- "$pid_file"' EXIT
 # Relative, so the link still resolves if the directory is reached by another path.
 ln -sfn "$(basename "$log_file")" "$log_directory/latest.json"
 
@@ -31,7 +36,10 @@ find "$log_directory" -maxdepth 1 -type f -name '*.json' -printf '%T@ %p\n' |
   sort -rn |
   tail -n +"$((retained_log_count + 1))" |
   cut -d' ' -f2- |
-  xargs -r rm -f --
+  while IFS= read -r expired_log; do
+    # A pidfile left by a killed run goes with its log.
+    rm -f -- "$expired_log" "${expired_log%.json}.pid"
+  done
 
 echo "Progress log: $log_file" >&2
 
