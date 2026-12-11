@@ -7,13 +7,13 @@
 buildHomeAssistantComponent rec {
   owner = "Disane87";
   domain = "spoolman";
-  version = "1.5.1";
+  version = "1.6.0";
 
   src = fetchFromGitHub {
     owner = "Disane87";
     repo = "spoolman-homeassistant";
     tag = "v${version}";
-    hash = "sha256-8p2GCN2dDSJ6DQ+37+QCcCFRuf+L4yqNdFox3JxcTyQ=";
+    hash = "sha256-Ba/P91qOh8GLMY1whsT6XucQVC1ZyPWA+TZKVGCgUOY=";
   };
 
   # Upstream stamps the real version into the manifest only when it builds a
