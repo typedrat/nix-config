@@ -17,14 +17,14 @@
 in
   pythonPkgs.buildPythonApplication rec {
     pname = "printguard";
-    version = "3.1.0";
+    version = "3.1.1";
     pyproject = true;
 
     src = fetchFromGitHub {
       owner = "oliverbravery";
       repo = "PrintGuard";
       tag = "v${version}";
-      hash = "sha256-6ouIyLxvnEiyrjk13W+ZkbFshRLtyK75iw6tjtWVjq0=";
+      hash = "sha256-ajrVJczEWSIKRWA5KHEWLhnBVc0eDv0ntS/r+v/Hzus=";
     };
 
     frontend = buildNpmPackage {
