@@ -21,6 +21,7 @@ in {
     ./languages.nix
     ./nix-tools.nix
     ./profiling.nix
+    ./radicle.nix
     ./worktrunk.nix
   ];
 

@@ -156,6 +156,9 @@
           # Zotero 10 runs on Firefox ESR 140, which nixpkgs only keeps as an
           # EOL prebuilt binary.
           "firefox-esr-140-bin-unwrapped-140.17.0esr"
+          # Flagged because private-repository traffic between nodes is
+          # unencrypted; only public repositories are used.
+          "radicle-node-1.10.3"
         ];
       };
     };
