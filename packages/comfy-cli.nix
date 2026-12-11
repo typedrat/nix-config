@@ -1,6 +1,7 @@
 {
   lib,
   python3,
+  comfy-sdk,
   fetchFromGitHub,
   nix-update-script,
 }: let
@@ -37,6 +38,7 @@ in
       blake3
       charset-normalizer
       click
+      comfy-sdk
       cookiecutter
       gitpython
       httpx
