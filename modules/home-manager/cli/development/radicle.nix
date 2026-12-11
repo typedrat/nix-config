@@ -12,7 +12,10 @@
   inherit (impermanenceCfg) persistDir;
 in {
   config = modules.mkIf (cliCfg.enable && cliCfg.development.enable) {
-    programs.radicle.enable = true;
+    programs.radicle = {
+      enable = true;
+      settings.node.alias = osConfig.networking.hostName;
+    };
 
     # ~/.radicle/config.json is a read-only store symlink, so only the
     # identity, repository storage and node state are persisted.
