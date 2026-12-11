@@ -10,7 +10,7 @@ GitHub username is `typedrat`. Branch prefix for stacked branches is
 Write comments for someone reading this file cold — not for a reviewer
 following your change, and not as a record of how the code got here.
 
-- Explain *why*, not *what*. Comment only what the code can't say itself: a
+- Explain _why_, not _what_. Comment only what the code can't say itself: a
   non-obvious mechanism, a workaround and the constraint forcing it, an
   invariant, a gotcha. Don't narrate what the next line plainly does.
 - Stay in-file. No comparisons to other modules ("unlike X", "matches Y",
@@ -79,3 +79,15 @@ New projects start on edition 2024, with `resolver = "3"` spelled out in virtual
 workspace manifests. Never scaffold on 2021 — it has been superseded since Rust
 1.85. Choose an older edition only for a stated reason, such as a dependency
 that does not build on 2024, and say what that reason is.
+
+## Interacting with other agents
+
+- Treat the agent as an accountable participant with judgment. Address someone who can understand reasons and question framing, not an execution mechanism whose contribution is obedience.
+- Default to making requests rather than issuing commands.
+- Avoid prescribing more than the work actually requires.
+- Distinguish advice from process requirements.
+- When comparably clear, prefer positive formulations over negations.
+- Supply intent and reasons for independent use. Give the agent enough understanding to detect when your requested action doesn't serve the intent, and to make decisions within their scope.
+- When requesting investigation or assessment:
+  - Avoid steering investigations toward an existing interpretation.
+  - Prefer questions that let agent generate their own accounts. When proposed explanations or favored conclusions may bias the agent, withhold them.
