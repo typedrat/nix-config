@@ -217,6 +217,11 @@
     # miss the codex-desktop-linux.cachix.org binary cache (see cachix/).
     codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
 
+    # Coding agent harnesses other than Claude Code, which stays on the local
+    # tweakcc-patched build. nixpkgs is left un-followed so packages come from
+    # cache.numtide.com (see cachix/) instead of building against ours.
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
     authentik-nix = {
       url = "github:nix-community/authentik-nix";
     };

@@ -28,6 +28,15 @@
   hasLargeVram = gpuVram >= 16;
   guiCfg = userCfg.gui or {};
   hasChromium = (guiCfg.enable or false) && (guiCfg.browsers.chromium.enable or false);
+
+  # The prebuilt release carries no JSON schemas, which home-manager needs to
+  # validate opencode.json and cli.json; nixpkgs generates them from source.
+  # Overriding only passthru keeps the store path, and with it the binary
+  # cache hit. The schemas trail the binary by however far nixpkgs does, so a
+  # setting newer than nixpkgs' release fails validation at build time.
+  opencode = inputs'.llm-agents.packages.opencode.overrideAttrs (old: {
+    passthru = old.passthru // {inherit (pkgs.opencode.passthru) jsonschema;};
+  });
   peonPingCfg = cliCfg.ai.peon-ping or {};
   peonSettings = peonPingCfg.settings or {};
 
@@ -117,6 +126,7 @@ in {
         ${persistDir}.directories = [
           ".codex"
           ".config/opencode"
+          ".gemini"
           ".local/share/opencode"
           ".local/state/opencode"
           ".gstack"
@@ -153,8 +163,11 @@ in {
     };
 
     home.packages =
-      (with pkgs; [
-        (osConfig.rat.agentSlice.wrap codex)
+      [
+        (osConfig.rat.agentSlice.wrap inputs'.llm-agents.packages.codex)
+        (osConfig.rat.agentSlice.wrap inputs'.llm-agents.packages.antigravity-cli)
+      ]
+      ++ (with pkgs; [
         llm
         research-sources
         # hiPrio: wins the `hf` binary collision against huggingface-hub
@@ -214,7 +227,7 @@ in {
 
     programs.opencode = {
       enable = true;
-      package = osConfig.rat.agentSlice.wrap pkgs.opencode;
+      package = osConfig.rat.agentSlice.wrap opencode;
 
       validateFiles = {
         config = true;

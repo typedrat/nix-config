@@ -19,9 +19,9 @@
 
         # nixpkgs' cargo setup hook stops -sys crates from building their
         # bundled C libraries, and these packages don't provide system copies
-        # (zstd for codex, SQLite for rainfrog), so they no longer build.
+        # (SQLite for rainfrog), so they no longer build.
         (_final: prev:
-          lib.genAttrs ["codex" "rainfrog" "samply"] (name:
+          lib.genAttrs ["rainfrog" "samply"] (name:
             prev.${name}.overrideAttrs {dontCargoUseSystemLibs = true;}))
 
         # pandas-stubs' only pyiceberg test is disabled, but pyiceberg stays in
