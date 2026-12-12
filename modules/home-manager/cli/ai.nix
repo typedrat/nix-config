@@ -193,6 +193,15 @@ in {
       exa = inputs.exa-mcp-server;
     };
 
+    # comfy-cli's skills load only in the ComfyUI checkout, as a project
+    # plugin: Claude Code treats a .claude/skills entry with a manifest as one.
+    # comfy-cli ships the skills without a manifest, so this wraps them.
+    home.file."AI/ComfyUI/.claude/skills/comfy-cli".source = pkgs.runCommand "comfy-cli-claude-plugin" {} ''
+      mkdir -p $out/.claude-plugin
+      echo '{"name": "comfy-cli"}' > $out/.claude-plugin/plugin.json
+      ln -s ${config.programs.comfy-cli.package.src}/comfy_cli/skills $out/skills
+    '';
+
     home.file.".config/opencode/plugins/peon-ping.ts" = modules.mkIf config.programs.peon-ping.enable {
       source = "${config.programs.peon-ping.package}/share/peon-ping/adapters/opencode/peon-ping.ts";
     };
