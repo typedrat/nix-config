@@ -13,6 +13,31 @@
   effective = (import ../ai-layering.nix {inherit lib;}).mergeHarness cliCfg.ai claudeCfg;
 
   hasUserSecrets = builtins.pathExists (config.rat.userSecretsDir + "/github.yaml");
+
+  # Settings that would expose private details in this public repository,
+  # such as autoMode rules naming collaborators. Claude Code reads them via
+  # --settings, which merges list keys with settings.json instead of
+  # replacing them. The flag is only added once sops-nix has decrypted the
+  # file, so a missing secret leaves Claude Code startable.
+  hasPrivateSettings = builtins.pathExists (config.rat.userSecretsDir + "/claude-code.yaml");
+  withPrivateSettings = pkg:
+    if !hasPrivateSettings
+    then pkg
+    else let
+      exe = pkg.meta.mainProgram;
+      settingsPath = config.sops.secrets."claude-code/settings".path;
+    in
+      pkgs.symlinkJoin {
+        name = "${pkg.name}-private-settings";
+        paths = [pkg];
+        nativeBuildInputs = [pkgs.makeWrapper];
+        postBuild = ''
+          wrapProgram "$out/bin/${exe}" \
+            --run 'if [ -r "${settingsPath}" ]; then set -- --settings "${settingsPath}" "$@"; fi'
+        '';
+        inherit (pkg) meta;
+        passthru = pkg.passthru or {};
+      };
   impermanenceCfg = osConfig.rat.impermanence;
   inherit (impermanenceCfg) persistDir;
   inherit (config.programs.claude-code) configDir;
@@ -31,9 +56,14 @@ in {
     # claude.ai's skill sync writes here.
     rat.claude-code.appOwned = ["skills/synced"];
 
-    rat.userSecrets = lib.mkIf hasUserSecrets {
-      github.personalAccessToken = {};
-    };
+    rat.userSecrets = lib.mkMerge [
+      (lib.mkIf hasUserSecrets {
+        github.personalAccessToken = {};
+      })
+      (lib.mkIf hasPrivateSettings {
+        claude-code.settings = {};
+      })
+    ];
 
     home.packages = [pkgs.cclogviewer];
 
@@ -42,7 +72,7 @@ in {
       # nixpkgs' claude-code with skrabe's system-prompt + system-
       # reminder overrides applied via tweakcc-fixed at build time.
       # See packages/claude-code-patched.nix.
-      package = osConfig.rat.agentSlice.wrap pkgs.claude-code-patched;
+      package = osConfig.rat.agentSlice.wrap (withPrivateSettings pkgs.claude-code-patched);
 
       plugins = modules.mkIf config.catppuccin.enable {
         catppuccin = "${pkgs.claude-themes}/catppuccin";
