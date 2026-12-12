@@ -56,6 +56,18 @@ in {
     programs.bat.enable = true;
     programs.zsh.shellAliases.cat = "bat";
 
+    # Coding agents expect a stock shell: they parse command output, pass flags
+    # meant for coreutils, and do not expect `*` to match dotfiles. Claude Code
+    # captures its tool shell's aliases and options from an interactive zsh,
+    # which is why this runs in .zshrc; it has to follow the option and alias
+    # definitions (orders 950 and 1100).
+    programs.zsh.initContent = lib.mkOrder 1150 ''
+      if [[ -n "$CLAUDECODE" || -n "$AI_AGENT" || -n "$OPENCODE" ]]; then
+        unalias cat ls la ll lla lt eza 2>/dev/null
+        unsetopt GLOB_DOTS
+      fi
+    '';
+
     programs.direnv = {
       enable = true;
       nix-direnv.enable = true;
