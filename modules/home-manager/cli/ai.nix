@@ -44,7 +44,7 @@
   effective = (import ./ai-layering.nix {inherit lib;}).mergeHarness cliCfg.ai opencodeCfg;
 
   # OpenCode also discovers everything in ~/.claude/skills. Claude Code's
-  # plugin skills (comfy-cli, Exa, claude.ai's synced ones) are wanted there,
+  # plugin skills (Exa, claude.ai's synced ones) are wanted there,
   # but skills declared for Claude Code alone are hidden from it.
   claudeOnlySkills = lib.subtractLists (lib.attrNames effective.skills) (lib.attrNames cliCfg.ai.claude-code.skills);
 
@@ -74,14 +74,6 @@
     // overlay
     // lib.genAttrs (lib.filter (k: overlay ? ${k}) listSettings) (k: (base.${k} or []) ++ overlay.${k})
     // lib.genAttrs (lib.filter (k: overlay ? ${k}) nestedSettings) (k: lib.recursiveUpdate (base.${k} or {}) overlay.${k});
-
-  # comfy-cli ships Claude Code skills without a plugin manifest; wrapping its
-  # skills directory as a plugin picks up whatever the installed version has.
-  comfySkillsPlugin = pkgs.runCommand "comfy-cli-claude-plugin" {} ''
-    mkdir -p $out/.claude-plugin
-    echo '{"name": "comfy-cli"}' > $out/.claude-plugin/plugin.json
-    ln -s ${config.programs.comfy-cli.package.src}/comfy_cli/skills $out/skills
-  '';
 
   mcpServers =
     {
@@ -198,7 +190,6 @@ in {
     };
 
     programs.claude-code.plugins = {
-      comfy-cli = comfySkillsPlugin;
       exa = inputs.exa-mcp-server;
     };
 
