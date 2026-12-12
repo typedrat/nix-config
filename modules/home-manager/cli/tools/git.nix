@@ -56,8 +56,21 @@ in {
 
       programs.difftastic = {
         enable = true;
-        git.enable = true;
+        git = {
+          enable = true;
+          mode = "difftool";
+        };
       };
+
+      # Git reads ~/.gitconfig after the XDG config, unless GIT_CONFIG_GLOBAL
+      # names a single file in place of both. Keeping diff.external alone in
+      # ~/.gitconfig lets coding agents drop it by pointing GIT_CONFIG_GLOBAL
+      # at the XDG config: their `git diff` is git's own unified diff, while
+      # `git -c diff.external=difft diff` still reaches difftastic.
+      home.file.".gitconfig".text = lib.generators.toGitINI {
+        diff.external = lib.getExe config.programs.difftastic.package;
+      };
+      programs.claude-code.settings.env.GIT_CONFIG_GLOBAL = "${config.xdg.configHome}/git/config";
 
       programs.lazygit.enable = true;
 
