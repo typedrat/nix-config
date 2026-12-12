@@ -45,7 +45,6 @@ in {
         "latex"
         "lua"
         "make"
-        "mcp-server-context7"
         "neocmake"
         "nix"
         "pkl"

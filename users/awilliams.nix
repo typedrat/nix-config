@@ -76,13 +76,11 @@ in {
         trustedDirectories = ["/home/awilliams/Development/vira"];
         enabledPlugins = {
           "superpowers@superpowers-marketplace" = true;
-          "rust-analyzer-lsp@claude-plugins-official" = true;
           "cloudflare@cloudflare" = true;
           "cc-plugin-you-should-know@builtin" = true;
           "posthog@anthropic-plugin-directory" = true;
           "modern-web-guidance@googlechrome" = true;
           "frontend-design@claude-plugins-official" = false;
-          "context7@claude-plugins-official" = false;
           "code-review@claude-plugins-official" = false;
           "productivity@synced" = false;
           "product-management@synced" = false;

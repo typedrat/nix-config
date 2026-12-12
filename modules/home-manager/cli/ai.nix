@@ -85,7 +85,6 @@
 
   mcpServers =
     {
-      context7.url = "https://mcp.context7.com/mcp/oauth";
       linear-server.url = "https://mcp.linear.app/mcp";
       # OAuth in the browser on first use; billed to Pangram API credits.
       pangram.url = "https://www.pangram.com/mcp";
@@ -209,13 +208,13 @@ in {
 
     catppuccin.opencode.enable = false;
 
-    # OpenCode gets every server. Claude Code reaches Linear and Context7
-    # through claude.ai's connectors, so it takes everything else.
+    # OpenCode gets every server. Claude Code reaches Linear through
+    # claude.ai's connector, so it takes everything else.
     programs.mcp = {
       enable = true;
       servers = mcpServers;
     };
-    programs.claude-code.mcpServers = removeAttrs mcpServers ["context7" "linear-server"];
+    programs.claude-code.mcpServers = removeAttrs mcpServers ["linear-server"];
 
     xdg.configFile = lib.mapAttrs' (name: rule:
       lib.nameValuePair "opencode/rules/${name}.md" (
