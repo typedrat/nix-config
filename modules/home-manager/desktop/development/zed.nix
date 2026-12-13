@@ -79,6 +79,13 @@ in {
           };
         };
 
+        # TODO(zed-industries/zed#63693): a language server watching an ignored
+        # directory makes Zed load it into memory, following every symlink, so a
+        # pnpm or bun node_modules can grow to millions of entries. Excluding it
+        # also hides it from the project panel and file finder. "..." keeps
+        # Zed's default exclusions.
+        file_scan_exclusions = ["**/node_modules" "..."];
+
         base_keymap = "VSCode";
         load_direnv = "shell_hook";
         format_on_save = "on";
