@@ -23,6 +23,7 @@
     fenix.targets.aarch64-unknown-linux-gnu.stable.rust-std
     fenix.targets.aarch64-unknown-linux-musl.stable.rust-std
     fenix.targets.wasm32-unknown-unknown.stable.rust-std
+    fenix.targets.wasm32-wasip2.stable.rust-std
   ];
 
   # Nightly Rust toolchain with the same targets plus extra nightly-only
@@ -42,6 +43,7 @@
     fenix.targets.aarch64-unknown-linux-gnu.latest.rust-std
     fenix.targets.aarch64-unknown-linux-musl.latest.rust-std
     fenix.targets.wasm32-unknown-unknown.latest.rust-std
+    fenix.targets.wasm32-wasip2.latest.rust-std
   ];
 
   # rustup-style `+channel` shim. Without a `+channel` argument the command is
