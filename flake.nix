@@ -215,7 +215,11 @@
     # OpenAI Codex/ChatGPT desktop app for Linux. nixpkgs is intentionally left
     # un-followed: overriding it would change the derivation's store paths and
     # miss the codex-desktop-linux.cachix.org binary cache (see cachix/).
-    codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
+    #
+    # TODO(ilysenko/codex-desktop-linux#1762): GitHub's merge of the open PR
+    # (Computer Use 0.7.72 sync, Work executor plugin root fix) into main.
+    # Return to the plain URL once it merges; this ref stops following main.
+    codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux?ref=refs/pull/1762/merge";
 
     # Coding agent harnesses other than Claude Code, which stays on the local
     # tweakcc-patched build. nixpkgs is left un-followed so packages come from

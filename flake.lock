@@ -526,15 +526,16 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796968378,
-        "narHash": "sha256-ti6dCNXPCNpwXWJreE7+YzHrRhCW3GkxxRFUzGGjb/0=",
+        "lastModified": 1797342074,
+        "narHash": "sha256-cZF1bCrsHQlGW5bXVMilF0Cg+ckzv1VJ/6Uac5chNLg=",
         "owner": "ilysenko",
         "repo": "codex-desktop-linux",
-        "rev": "57bc183cdba8b66d78157b239c9ebee40766ba8b",
+        "rev": "98b42467d25b724c1ec0dd19a9a95b0abac2cfde",
         "type": "github"
       },
       "original": {
         "owner": "ilysenko",
+        "ref": "refs/pull/1762/merge",
         "repo": "codex-desktop-linux",
         "type": "github"
       }
