@@ -31,6 +31,24 @@
     #region nixpkgs patches
     # Add patches by creating inputs prefixed with "nixpkgs-patch-"
 
+    # claude-code: 2.1.345 -> 2.1.346 (NixOS/nixpkgs#602219)
+    nixpkgs-patch-602219 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/602219.diff";
+      flake = false;
+    };
+
+    # claude-code: 2.1.346 -> 2.1.347 (NixOS/nixpkgs#602652)
+    nixpkgs-patch-602652 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/602652.diff";
+      flake = false;
+    };
+
+    # claude-code: 2.1.347 -> 2.1.348 (NixOS/nixpkgs#603024)
+    nixpkgs-patch-603024 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/603024.diff";
+      flake = false;
+    };
+
     #endregion
 
     #region home-manager patches

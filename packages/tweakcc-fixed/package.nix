@@ -12,7 +12,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tweakcc-fixed";
-  version = "2.9.44";
+  version = "2.11.4";
 
   # Tracks skrabe/tweakcc-fixed upstream. We previously pinned a typedrat fork
   # carrying a \uXXXX-escape fix for injected non-ASCII glyphs (raw multibyte
@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "skrabe";
     repo = "tweakcc-fixed";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-3Zuu5w9yYGgkvD58u/moXZTwDFOuzLiUC4mjx1o6AyM=";
+    hash = "sha256-G6KCYyx1l2oPZPsRjuT27EmZFxFkvvroJpXs3o07/1c=";
   };
 
   # Repacking a Bun single-file executable appends the rebuilt .bun after the
@@ -80,11 +80,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # autoPatchelf ELF). The binary therefore can't start inside the build
   # sandbox even though it runs fine once the build completes. Drop the check;
   # claude-code-patched verifies `claude --version` itself after the full build.
+  #
+  # The AOT repack path runs its own copy of that check. It is skipped only
+  # when TWEAKCC_SKIP_STARTUP_CHECK=1, which claude-code-patched sets, so an
+  # interactive apply outside the sandbox still gets it.
   postPatch = ''
     substituteInPlace src/patches/index.ts \
       --replace-fail \
         "assertNativeBinaryStarts(tempBinaryPath);" \
         "/* assertNativeBinaryStarts disabled: false positive pre-autoPatchelf under Nix */"
+    substituteInPlace src/aot/apply.ts \
+      --replace-fail \
+        "if (process.env.TWEAKCC_ALLOW_CROSS_PLATFORM === '1') return;" \
+        "if (process.env.TWEAKCC_ALLOW_CROSS_PLATFORM === '1' || process.env.TWEAKCC_SKIP_STARTUP_CHECK === '1') return;"
   '';
 
   buildPhase = ''
@@ -134,8 +142,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     promptOverrides = fetchFromGitHub {
       owner = "skrabe";
       repo = "lobotomized-claude-code";
-      rev = "50afbbec5207d8edb56af495761521c4e90a6600";
-      hash = "sha256-0GtBRCnuIlkGJ/hpbrpfaHEfntm6eTK7C9+aWISn/P8=";
+      rev = "18825e30dfb9ef88c1c40f64fc1e0998124a975a";
+      hash = "sha256-xrmZf1Y+2vxRBa9A2z6ScclZC6wYuJGBKcmB7SxoSZQ=";
     };
 
     updateScript = ./update.sh;

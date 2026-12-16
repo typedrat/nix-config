@@ -30,21 +30,17 @@ in
         # mismatch is silent: Anthropic re-minifies on most releases, the
         # patches stop matching, and the result still boots and reports a
         # version while behaving wrong. tweakcc-fixed declares the release it
-        # tracks, so refuse a CC newer than that rather than shipping the
-        # damage. The reverse (tweakcc ahead, as the nightly bump can leave it)
-        # only warns, since its patches usually still match the older bundle.
+        # tracks, and only that release is safe in either direction: on the
+        # Bun AOT builds, a tweakcc one release ahead still applies cleanly
+        # and passes `--version`, then segfaults as soon as the TUI starts.
         supportedCC="$(jq -r '.supportedClaudeCode // ""' \
           ${tweakcc-fixed}/lib/tweakcc-fixed/package.json)"
         if [ -z "$supportedCC" ]; then
           echo "tweakcc-fixed ${tweakcc-fixed.version} declares no supportedClaudeCode; the version gate needs rewriting" >&2
           exit 1
         elif [ "$supportedCC" != "${prev.version}" ]; then
-          newest="$(printf '%s\n%s\n' "$supportedCC" "${prev.version}" | sort -V | tail -n1)"
-          if [ "$newest" = "${prev.version}" ]; then
-            echo "tweakcc-fixed ${tweakcc-fixed.version} tracks Claude Code $supportedCC, but claude-code is ${prev.version}: bump tweakcc-fixed first" >&2
-            exit 1
-          fi
-          echo "warning: tweakcc-fixed ${tweakcc-fixed.version} tracks Claude Code $supportedCC, ahead of claude-code ${prev.version}" >&2
+          echo "tweakcc-fixed ${tweakcc-fixed.version} tracks Claude Code $supportedCC, but claude-code is ${prev.version}: bring them to the same release" >&2
+          exit 1
         fi
 
         # Stage tweakcc's expected HOME / config layout in the sandbox.
@@ -60,12 +56,15 @@ in
         cp -RL ${promptOverrides}/system-reminders "$TWEAKCC_CONFIG_DIR/system-reminders"
         chmod -R u+w "$TWEAKCC_CONFIG_DIR/system-prompts" "$TWEAKCC_CONFIG_DIR/system-reminders"
 
-        # Upstream ships this override as a verbatim copy of CC's own string
-        # rather than the empty body the sibling delegation overrides use, so
-        # the restriction survives the patch. Truncating to the header leaves
-        # an empty body, which blanks it.
-        sed -i '/^-->$/q' \
-          "$TWEAKCC_CONFIG_DIR/system-prompts/system-prompt-opus5-reduced-delegation.md"
+        # The override set carries no file for this prompt, so CC's "do not
+        # use the Agent tool, workflows, or deep-research unless asked"
+        # restriction would ship unchanged. A header with an empty body
+        # blanks it; tweakcc resolves an id missing from baselines.json
+        # through its bundled prompt catalog.
+        printf '%s\n' '<!--' \
+          "name: 'System Prompt: Opus5 Reduced Delegation'" \
+          'ccVersion: 2.1.340' '-->' \
+          > "$TWEAKCC_CONFIG_DIR/system-prompts/system-prompt-opus5-reduced-delegation.md"
 
         # Scrub the captured config's installation pointer and applied
         # flag so tweakcc targets the binary in *this* derivation and
@@ -78,6 +77,9 @@ in
         # in installPhase. Patch that one — the outer `claude` is the
         # makeBinaryWrapper shim and gets autoPatchelf'd separately.
         export TWEAKCC_CC_INSTALLATION_PATH="$out/bin/.claude-wrapped"
+        # The repacked binary cannot start until autoPatchelf sets its
+        # interpreter; installCheckPhase runs it instead.
+        export TWEAKCC_SKIP_STARTUP_CHECK=1
         ${lib.getExe tweakcc-fixed} --apply
       '';
 
