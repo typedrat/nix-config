@@ -69,9 +69,32 @@ in {
               };
             };
           };
+
+          "Lean 4".semantic_tokens = "combined";
+        };
+
+        diagnostics.inline.enabled = true;
+
+        markdown_preview = {
+          open_markdown_files_in_preview = true;
+          limit_content_width = false;
         };
 
         lsp = {
+          lean4-lsp.settings = {
+            proxy = {
+              enabled = true;
+              auto_download = true;
+            };
+            infoview = {
+              enabled = true;
+              auto_open = true;
+              hover = true;
+            };
+            abbreviations = true;
+            declaration_status = true;
+          };
+
           package-version-server = {
             binary = {
               path = "package-version-server";
