@@ -2970,37 +2970,37 @@
     "nixpkgs-patch-602219": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-mU0+vGPznAzJAi++hJeqn9U4Yg0+bmRsMaXWLD0uFxA=",
+        "narHash": "sha256-/upocXmnWnUMymwHDzWOtXMuvm5p9brZ/JhPjejS3Xg=",
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/602219.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/602219.diff?full_index=1"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/602219.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/602219.diff?full_index=1"
       }
     },
     "nixpkgs-patch-602652": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-KZ6Lo4YSYkkhSPrZ2+x4QbOZ3ik1Lkd12vt0JayNg+c=",
+        "narHash": "sha256-EaOkE44ofQ7pOvMhD2FvuZlGAEdsw8FPxXFFYoPjcf0=",
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/602652.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/602652.diff?full_index=1"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/602652.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/602652.diff?full_index=1"
       }
     },
     "nixpkgs-patch-603024": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-jAXfIEzY1lO2gntCAjOVQihnSOEQ3hWk2F2lzqiUkrc=",
+        "narHash": "sha256-0osBAnnWgrgyTnrPa+HDZyxnXcTwNhRSJzSp9pjCOSs=",
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/603024.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/603024.diff?full_index=1"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/NixOS/nixpkgs/pull/603024.diff"
+        "url": "https://github.com/NixOS/nixpkgs/pull/603024.diff?full_index=1"
       }
     },
     "nixpkgs-qbittorrent": {

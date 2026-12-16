@@ -214,10 +214,13 @@ To apply an unmerged nixpkgs PR as a patch:
    ```nix
    # <short description of what the patch does> (NixOS/nixpkgs#<PR number>)
    nixpkgs-patch-<PR number> = {
-     url = "https://github.com/NixOS/nixpkgs/pull/<PR number>.diff";
+     url = "https://github.com/NixOS/nixpkgs/pull/<PR number>.diff?full_index=1";
      flake = false;
    };
    ```
+   Keep `?full_index=1`. Without it, GitHub's servers abbreviate the blob hashes on
+   `index` lines to different lengths, so the same diff comes back with different
+   bytes and the locked `narHash` fails at random.
 2. That's it — the custom patcher module (`modules/extra/flake-parts/patcher.nix`) auto-discovers all inputs prefixed with `nixpkgs-patch-` and applies them. The integration happens in `modules/extra/flake-parts/nixos-hosts.nix`.
 
 The same pattern works for home-manager patches using the `home-manager-patch-` prefix in the `#region home-manager patches` section.
