@@ -19,6 +19,7 @@
   # --settings, which merges list keys with settings.json instead of
   # replacing them. The flag is only added once sops-nix has decrypted the
   # file, so a missing secret leaves Claude Code startable.
+  # Remote Control refuses to start unless the flag follows its subcommand.
   hasPrivateSettings = builtins.pathExists (config.rat.userSecretsDir + "/claude-code.yaml");
   withPrivateSettings = pkg:
     if !hasPrivateSettings
@@ -33,7 +34,12 @@
         nativeBuildInputs = [pkgs.makeWrapper];
         postBuild = ''
           wrapProgram "$out/bin/${exe}" \
-            --run 'if [ -r "${settingsPath}" ]; then set -- --settings "${settingsPath}" "$@"; fi'
+            --run 'if [ -r "${settingsPath}" ]; then
+              case "''${1-}" in
+                remote-control | rc) set -- "$1" --settings "${settingsPath}" "''${@:2}" ;;
+                *) set -- --settings "${settingsPath}" "$@" ;;
+              esac
+            fi'
         '';
         inherit (pkg) meta;
         passthru = pkg.passthru or {};
