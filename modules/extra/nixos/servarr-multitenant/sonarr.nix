@@ -124,26 +124,27 @@ in {
         ])
         enabledInstances);
 
-      systemd.services = lib.mapAttrs' (name: instance:
-        lib.nameValuePair "sonarr-${name}" {
-          description = "Sonarr (${name})";
-          after = ["network.target"];
-          wantedBy = ["multi-user.target"];
-          environment = servarr.mkServarrSettingsEnvVars "SONARR" instance.settings;
-          serviceConfig = {
-            Type = "simple";
-            User = instance.user;
-            Group = instance.group;
-            EnvironmentFile = instance.environmentFiles;
-            ExecStart = utils.escapeSystemdExecArgs [
-              (lib.getExe instance.package)
-              "-nobrowser"
-              "-data=${instance.dataDir}"
-            ];
-            Restart = "on-failure";
-          };
-        })
-      enabledInstances;
+      systemd.services =
+        lib.mapAttrs' (name: instance:
+          lib.nameValuePair "sonarr-${name}" {
+            description = "Sonarr (${name})";
+            after = ["network.target"];
+            wantedBy = ["multi-user.target"];
+            environment = servarr.mkServarrSettingsEnvVars "SONARR" instance.settings;
+            serviceConfig = {
+              Type = "simple";
+              User = instance.user;
+              Group = instance.group;
+              EnvironmentFile = instance.environmentFiles;
+              ExecStart = utils.escapeSystemdExecArgs [
+                (lib.getExe instance.package)
+                "-nobrowser"
+                "-data=${instance.dataDir}"
+              ];
+              Restart = "on-failure";
+            };
+          })
+        enabledInstances;
 
       networking.firewall.allowedTCPPorts = lib.concatMap (
         instance:

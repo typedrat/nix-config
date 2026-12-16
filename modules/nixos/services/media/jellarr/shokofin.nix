@@ -86,7 +86,9 @@
     };
   };
 
-  mkTitleEntityType = {isDefault ? false}:
+  mkTitleEntityType = {
+    isDefault ? false,
+  }:
     types.submodule {
       options =
         (lib.optionalAttrs (!isDefault) {
@@ -125,7 +127,9 @@
         };
     };
 
-  mkDescEntityType = {isDefault ? false}:
+  mkDescEntityType = {
+    isDefault ? false,
+  }:
     types.submodule {
       options =
         (lib.optionalAttrs (!isDefault) {

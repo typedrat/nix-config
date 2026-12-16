@@ -45,7 +45,10 @@
 
         cfg.extraConfig
       ];
-    }).overrideAttrs ({postInstall ? "", ...}: {
+    }).overrideAttrs ({
+      postInstall ? "",
+      ...
+    }: {
       # Prevent 404 spam in nginx log
       postInstall =
         postInstall

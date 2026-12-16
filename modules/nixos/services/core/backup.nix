@@ -59,16 +59,16 @@ in {
       sshKey = config.sops.secrets.${keyPath}.path;
       commonArgs = ["--no-sync-snap" "--sshoption=StrictHostKeyChecking=accept-new"];
       commands = lib.listToAttrs (map (dataset:
-        lib.nameValuePair (shortName dataset) {
-          source = dataset;
-          target = "${targetHost}:${targetBase}/${shortName dataset}";
-          # Raw send: iserlohn stores the already-encrypted blocks and can never
-          # read the backup (zfspv-pool itself is unencrypted). recv -u so the
-          # keyless received dataset is never mounted on the target.
-          sendOptions = "w";
-          recvOptions = "u";
-        })
-      cfg.datasets);
+          lib.nameValuePair (shortName dataset) {
+            source = dataset;
+            target = "${targetHost}:${targetBase}/${shortName dataset}";
+            # Raw send: iserlohn stores the already-encrypted blocks and can never
+            # read the backup (zfspv-pool itself is unencrypted). recv -u so the
+            # keyless received dataset is never mounted on the target.
+            sendOptions = "w";
+            recvOptions = "u";
+          })
+        cfg.datasets);
     };
 
     # syncoid's SSH key must be readable by the syncoid service user.

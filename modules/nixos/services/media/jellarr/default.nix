@@ -46,15 +46,16 @@
       };
     }
     // {
-      library.virtualFolders = map (l:
-        {
-          inherit (l) name collectionType;
-          libraryOptions =
-            {pathInfos = map (p: {path = p;}) l.paths;}
-            // lib.optionalAttrs (l.typeOptions != []) {inherit (l) typeOptions;};
-        }
-        // lib.optionalAttrs (l.ignoreChanges != []) {inherit (l) ignoreChanges;})
-      cfg.libraries;
+      library.virtualFolders =
+        map (l:
+          {
+            inherit (l) name collectionType;
+            libraryOptions =
+              {pathInfos = map (p: {path = p;}) l.paths;}
+              // lib.optionalAttrs (l.typeOptions != []) {inherit (l) typeOptions;};
+          }
+          // lib.optionalAttrs (l.ignoreChanges != []) {inherit (l) ignoreChanges;})
+        cfg.libraries;
       branding =
         {inherit (cfg.branding) splashscreenEnabled;}
         // lib.optionalAttrs (cfg.branding.loginDisclaimer != null) {inherit (cfg.branding) loginDisclaimer;}

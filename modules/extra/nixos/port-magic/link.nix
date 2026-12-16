@@ -5,7 +5,8 @@
   ...
 }:
 with builtins;
-with lib; let
+with lib;
+let
   cfg = config;
 
   portHash = flip pipe [

@@ -216,13 +216,14 @@ in {
     };
     programs.claude-code.mcpServers = removeAttrs mcpServers ["linear-server"];
 
-    xdg.configFile = lib.mapAttrs' (name: rule:
-      lib.nameValuePair "opencode/rules/${name}.md" (
-        if lib.isPath rule
-        then {source = rule;}
-        else {text = rule;}
-      ))
-    effective.rules;
+    xdg.configFile =
+      lib.mapAttrs' (name: rule:
+        lib.nameValuePair "opencode/rules/${name}.md" (
+          if lib.isPath rule
+          then {source = rule;}
+          else {text = rule;}
+        ))
+      effective.rules;
 
     programs.opencode = {
       enable = true;

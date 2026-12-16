@@ -111,56 +111,57 @@ in {
   };
 
   config = {
-    systemd.services = lib.mapAttrs' (name: instance:
-      lib.nameValuePair "exportarr-${name}" {
-        description = "Exportarr for ${instance.type} (${name})";
-        after = ["network.target"];
-        wantedBy = ["multi-user.target"];
-        environment =
-          (lib.mapAttrs (_: toString) instance.environment)
-          // {
-            PORT = toString instance.port;
-            URL = instance.url;
-            API_KEY_FILE = lib.mkIf (instance.apiKeyFile != null) "%d/api-key";
-            LISTEN_ADDR = instance.listenAddress;
-          };
-        serviceConfig = {
-          Type = "simple";
-          User = instance.user;
-          Group = instance.group;
-          LoadCredential = lib.optionalString (instance.apiKeyFile != null) "api-key:${instance.apiKeyFile}";
-          ExecStart = "${instance.package}/bin/exportarr ${instance.type}";
-          Restart = "on-failure";
+    systemd.services =
+      lib.mapAttrs' (name: instance:
+        lib.nameValuePair "exportarr-${name}" {
+          description = "Exportarr for ${instance.type} (${name})";
+          after = ["network.target"];
+          wantedBy = ["multi-user.target"];
+          environment =
+            (lib.mapAttrs (_: toString) instance.environment)
+            // {
+              PORT = toString instance.port;
+              URL = instance.url;
+              API_KEY_FILE = lib.mkIf (instance.apiKeyFile != null) "%d/api-key";
+              LISTEN_ADDR = instance.listenAddress;
+            };
+          serviceConfig = {
+            Type = "simple";
+            User = instance.user;
+            Group = instance.group;
+            LoadCredential = lib.optionalString (instance.apiKeyFile != null) "api-key:${instance.apiKeyFile}";
+            ExecStart = "${instance.package}/bin/exportarr ${instance.type}";
+            Restart = "on-failure";
 
-          # Hardening
-          CapabilityBoundingSet = [""];
-          DynamicUser = true;
-          LockPersonality = true;
-          MemoryDenyWriteExecute = true;
-          NoNewPrivileges = true;
-          PrivateDevices = true;
-          PrivateTmp = true;
-          ProcSubset = "pid";
-          ProtectClock = true;
-          ProtectControlGroups = true;
-          ProtectHome = true;
-          ProtectHostname = true;
-          ProtectKernelLogs = true;
-          ProtectKernelModules = true;
-          ProtectKernelTunables = true;
-          ProtectProc = "invisible";
-          ProtectSystem = "strict";
-          RemoveIPC = true;
-          RestrictAddressFamilies = ["AF_INET" "AF_INET6"];
-          RestrictNamespaces = true;
-          RestrictRealtime = true;
-          RestrictSUIDSGID = true;
-          SystemCallFilter = ["@system-service" "~@privileged"];
-          SystemCallArchitectures = "native";
-          UMask = "0077";
-        };
-      })
-    enabledInstances;
+            # Hardening
+            CapabilityBoundingSet = [""];
+            DynamicUser = true;
+            LockPersonality = true;
+            MemoryDenyWriteExecute = true;
+            NoNewPrivileges = true;
+            PrivateDevices = true;
+            PrivateTmp = true;
+            ProcSubset = "pid";
+            ProtectClock = true;
+            ProtectControlGroups = true;
+            ProtectHome = true;
+            ProtectHostname = true;
+            ProtectKernelLogs = true;
+            ProtectKernelModules = true;
+            ProtectKernelTunables = true;
+            ProtectProc = "invisible";
+            ProtectSystem = "strict";
+            RemoveIPC = true;
+            RestrictAddressFamilies = ["AF_INET" "AF_INET6"];
+            RestrictNamespaces = true;
+            RestrictRealtime = true;
+            RestrictSUIDSGID = true;
+            SystemCallFilter = ["@system-service" "~@privileged"];
+            SystemCallArchitectures = "native";
+            UMask = "0077";
+          };
+        })
+      enabledInstances;
 
     networking.firewall.allowedTCPPorts = lib.concatMap (
       instance:

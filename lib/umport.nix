@@ -14,7 +14,8 @@
     recursive ? true,
   }:
     with lib;
-    with fileset; let
+    with fileset;
+    let
       excludedFiles = filter pathIsRegularFile exclude;
       excludedDirs = filter pathIsDirectory exclude;
       isExcluded = path:

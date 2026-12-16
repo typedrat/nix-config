@@ -129,22 +129,23 @@ in {
         )
         enabledInstances;
 
-      systemd.services = lib.mapAttrs' (name: instance:
-        lib.nameValuePair "readarr-${name}" {
-          description = "Readarr (${name})";
-          after = ["network.target"];
-          wantedBy = ["multi-user.target"];
-          environment = servarr.mkServarrSettingsEnvVars "CHAPTARR" instance.settings;
-          serviceConfig = {
-            Type = "simple";
-            User = instance.user;
-            Group = instance.group;
-            EnvironmentFile = instance.environmentFiles;
-            ExecStart = "${instance.package}/bin/Chaptarr -nobrowser -data='${instance.dataDir}'";
-            Restart = "on-failure";
-          };
-        })
-      enabledInstances;
+      systemd.services =
+        lib.mapAttrs' (name: instance:
+          lib.nameValuePair "readarr-${name}" {
+            description = "Readarr (${name})";
+            after = ["network.target"];
+            wantedBy = ["multi-user.target"];
+            environment = servarr.mkServarrSettingsEnvVars "CHAPTARR" instance.settings;
+            serviceConfig = {
+              Type = "simple";
+              User = instance.user;
+              Group = instance.group;
+              EnvironmentFile = instance.environmentFiles;
+              ExecStart = "${instance.package}/bin/Chaptarr -nobrowser -data='${instance.dataDir}'";
+              Restart = "on-failure";
+            };
+          })
+        enabledInstances;
 
       networking.firewall.allowedTCPPorts = lib.concatMap (
         instance:
