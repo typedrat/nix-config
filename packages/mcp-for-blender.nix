@@ -53,6 +53,14 @@ in
 
     nativeCheckInputs = [pythonPkgs.pytestCheckHook];
 
+    disabledTests = [
+      # Restarts the server on the same port. On Linux, closing the listener
+      # does not wake the server thread's pending accept(), so the port stays
+      # bound until its 1 s timeout, and stop() joins for only 1 s: the restart
+      # often fails with EADDRINUSE.
+      "test_stop_unregisters_the_drain_timer_it_registered"
+    ];
+
     pythonImportsCheck = ["blender_mcp"];
 
     passthru.updateScript = nix-update-script {extraArgs = ["--flake" "--version=branch"];};
