@@ -18,6 +18,7 @@
   # Stable Rust toolchain with cross-compilation targets.
   rustStable = fenix.combine [
     fenix.stable.defaultToolchain
+    fenix.stable.rust-src
     fenix.targets.x86_64-unknown-linux-gnu.stable.rust-std
     fenix.targets.x86_64-unknown-linux-musl.stable.rust-std
     fenix.targets.aarch64-unknown-linux-gnu.stable.rust-std
@@ -27,7 +28,7 @@
   ];
 
   # Nightly Rust toolchain with the same targets plus extra nightly-only
-  # components (rust-src, miri, cranelift codegen backend).
+  # components (miri, cranelift codegen backend).
   rustNightly = fenix.combine [
     (fenix.complete.withComponents [
       "cargo"
@@ -84,7 +85,8 @@
       #!${pkgs.bash}/bin/bash
       # Dispatch to stable or nightly Rust. Selection precedence:
       #   1. Leading +channel argument (e.g. \`cargo +nightly build\`)
-      #   2. RUSTUP_TOOLCHAIN environment variable
+      #   2. RUSTUP_TOOLCHAIN environment variable: a channel name, or the sysroot
+      #      path that \`rustc --print sysroot\` reports for one
       #   3. Default to stable
       #
       # When a +channel argument is given, RUSTUP_TOOLCHAIN is exported before
@@ -106,10 +108,10 @@
         esac
       fi
       case "\''${RUSTUP_TOOLCHAIN:-}" in
-        ""|stable)  exec "\$stable"  "\$@" ;;
-        nightly)    exec "\$nightly" "\$@" ;;
+        ""|stable|"${rustStable}") exec "\$stable" "\$@" ;;
+        nightly|"${rustNightly}") exec "\$nightly" "\$@" ;;
         *)
-          echo "rust-channel-shim: RUSTUP_TOOLCHAIN='\$RUSTUP_TOOLCHAIN' is not supported (only 'stable' or 'nightly')" >&2
+          echo "rust-channel-shim: RUSTUP_TOOLCHAIN='\$RUSTUP_TOOLCHAIN' is not supported (only 'stable', 'nightly' or their sysroot paths)" >&2
           exit 1
           ;;
       esac
