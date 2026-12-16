@@ -139,7 +139,10 @@
       # Indexers are named by Prowlarr's name for them; their Prowlarr IDs are
       # looked up here.
       printf 'X-Api-Key: %s\n' "$(cat "$(jq -r .prowlarr.apiKeyFile "$desired")")" >"$tmp/prowlarr-auth"
-      curl -sf -H @"$tmp/prowlarr-auth" "$(jq -r .prowlarr.url "$desired")/api/v1/indexer" >"$tmp/prowlarr"
+      # Prowlarr's unit counts as started seconds before it accepts connections,
+      # and a deployment can restart it alongside qui.
+      curl -sSf --retry 60 --retry-delay 2 --retry-max-time 120 --retry-connrefused \
+        -H @"$tmp/prowlarr-auth" -o "$tmp/prowlarr" "$(jq -r .prowlarr.url "$desired")/api/v1/indexer"
       : >"$tmp/indexer-ids"
       jq -r '.indexers | keys[]' "$desired" | while read -r name; do
         jq --arg name "$name" --slurpfile p "$tmp/prowlarr" --rawfile key "$(jq -r .prowlarr.apiKeyFile "$desired")" '
