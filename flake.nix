@@ -31,12 +31,6 @@
     #region nixpkgs patches
     # Add patches by creating inputs prefixed with "nixpkgs-patch-"
 
-    # claude-code: 2.1.345 -> 2.1.346 (NixOS/nixpkgs#602219)
-    nixpkgs-patch-602219 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/602219.diff?full_index=1";
-      flake = false;
-    };
-
     # claude-code: 2.1.346 -> 2.1.347 (NixOS/nixpkgs#602652)
     nixpkgs-patch-602652 = {
       url = "https://github.com/NixOS/nixpkgs/pull/602652.diff?full_index=1";
@@ -233,11 +227,7 @@
     # OpenAI Codex/ChatGPT desktop app for Linux. nixpkgs is intentionally left
     # un-followed: overriding it would change the derivation's store paths and
     # miss the codex-desktop-linux.cachix.org binary cache (see cachix/).
-    #
-    # TODO(ilysenko/codex-desktop-linux#1762): GitHub's merge of the open PR
-    # (Computer Use 0.7.72 sync, Work executor plugin root fix) into main.
-    # Return to the plain URL once it merges; this ref stops following main.
-    codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux?ref=refs/pull/1762/merge";
+    codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
 
     # Coding agent harnesses other than Claude Code, which stays on the local
     # tweakcc-patched build. nixpkgs is left un-followed so packages come from
