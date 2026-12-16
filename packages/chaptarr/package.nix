@@ -31,8 +31,8 @@
 
   hash =
     {
-      amd64 = "sha256-Zq4cbfHRLjPYUL/R7aNjjGGOvfzh270apAlY98Zy8fc=";
-      arm64 = "sha256-ETUJCRKagjui5rpxR5JsDiuNz6AcrYyiYhUBJMtFnTw=";
+      amd64 = "sha256-Vz1stBRyqUW9oQCBOzZe6sek/2e+F6Z/hoFwwYY+EMo=";
+      arm64 = "sha256-yYuIB1Rk9sACzcwbbuMURnJKokHW6boSHMATHe0KSzM=";
     }
     .${
       arch
@@ -40,11 +40,11 @@
 in
   stdenvNoCC.mkDerivation rec {
     pname = "chaptarr";
-    version = "0.9.1001";
+    version = "0.9.1002";
 
     src = dockerTools.pullImage {
       imageName = "robertlordhood/chaptarr";
-      imageDigest = "sha256:125405b7841eb6a316f9273b9ca6a15ee1b6367677d56920b0bc11a11eecbdbf";
+      imageDigest = "sha256:89dc0a584ce2d6628b68a016c8ef3614aa3d38afb26232dba6f1be15e1770280";
       inherit hash;
       finalImageTag = version;
       os = "linux";
