@@ -491,11 +491,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797383239,
-        "narHash": "sha256-8QEz8fbutvfdLEfqpsjlfSDfqv5A4yh3mQvQzBxGjtg=",
+        "lastModified": 1797408847,
+        "narHash": "sha256-tyFjVnG6gCa5m/HvpzdSoHLnLalyZbKzSnAnVak8/oA=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "1cdf33946b6ab14ed26707d8029d0d4d7458c4f6",
+        "rev": "6bcaad03207304e882ac9c830d85116259503bed",
         "type": "github"
       },
       "original": {
@@ -526,11 +526,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797342074,
-        "narHash": "sha256-cZF1bCrsHQlGW5bXVMilF0Cg+ckzv1VJ/6Uac5chNLg=",
+        "lastModified": 1797394767,
+        "narHash": "sha256-vjfeh4UR+kRi33ACSBVKgJvnEC6vwuE2OXUAiMbqrNs=",
         "owner": "ilysenko",
         "repo": "codex-desktop-linux",
-        "rev": "98b42467d25b724c1ec0dd19a9a95b0abac2cfde",
+        "rev": "fb20a6a1d4886cfaffd57ae3d1991a5d0a9a9739",
         "type": "github"
       },
       "original": {
@@ -869,11 +869,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1797319917,
-        "narHash": "sha256-TCsZly45EkQwpUHXwaXAt+CZhaoDAtOJtLdbufgAy1Q=",
+        "lastModified": 1797393774,
+        "narHash": "sha256-xtz9x3mjywhcX4xrBFyJ1epCOvvdkfM1u6Olt0640WY=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "d8d1ec35a248d1a213f286975672f309ae0fa462",
+        "rev": "c511df3cc6a723855fac753ef5e6f2a343fcef44",
         "type": "gitlab"
       },
       "original": {
@@ -1785,11 +1785,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796328349,
-        "narHash": "sha256-42UecPu50tSaYzUnNy38ENJzkbujAK3GTbSHvY1hfP8=",
+        "lastModified": 1797381463,
+        "narHash": "sha256-G7vmZUWFfMHi/1nvgHhNpB1KbyDejXdh2QsstFL1+/0=",
         "owner": "hyprwm",
         "repo": "hyprgraphics",
-        "rev": "0865e9a88f1c257e1e8db22f65e9d6e22be9ccbf",
+        "rev": "ec5b536cbdb55a16feed98062eb417c065495ec7",
         "type": "github"
       },
       "original": {
@@ -1979,11 +1979,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796321510,
-        "narHash": "sha256-7j5Zptv9MyxczTdXSWVlsBMwFEu8kyw9PEPSx5XlEJI=",
+        "lastModified": 1797379908,
+        "narHash": "sha256-NeZGY6e3037Kr3ocQTCNWTMIPh30TJeS6+FpbN388Dc=",
         "owner": "hyprwm",
         "repo": "hyprlang",
-        "rev": "bdcf31008e804c40a9bc93e011d5bfb78fe8a92b",
+        "rev": "0b018c072764af4e19ddefa391b946b22f48641a",
         "type": "github"
       },
       "original": {
@@ -2004,11 +2004,11 @@
         "systems": "systems_5"
       },
       "locked": {
-        "lastModified": 1796825313,
-        "narHash": "sha256-WThhHVl6eX0SmxjV92xJUT1MiBNipxImnSfWAyiVKy4=",
+        "lastModified": 1797388028,
+        "narHash": "sha256-BBdlW0Rogd06qeUml7SKSfs0KaUmg2bAVah6vlLbFNk=",
         "owner": "hyprwm",
         "repo": "hyprlock",
-        "rev": "67fcb792c0ba89ded31d3b0685e4a5723cb7046f",
+        "rev": "b9567ea9b9928a1ead6d8b4f5e26d8018f583563",
         "type": "github"
       },
       "original": {
@@ -2148,11 +2148,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796323072,
-        "narHash": "sha256-QKHmfoOXW63gzGY2a3nNQxFgcBhyJYzQ9emFWILqc8w=",
+        "lastModified": 1797375439,
+        "narHash": "sha256-2ObT40m3xvVS0rs1MC+Bx2vuEH48WPMp+PtWNUPaS+Q=",
         "owner": "hyprwm",
         "repo": "hyprutils",
-        "rev": "26054af5aaf26151eb949fde939303d88241195c",
+        "rev": "06636654159ad7372683a6909103392f3c3b1d3d",
         "type": "github"
       },
       "original": {
@@ -2198,11 +2198,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796304620,
-        "narHash": "sha256-7WVxknDay9mBai2juI9CNTy4php2H7AICiX/2/ISiOg=",
+        "lastModified": 1797376869,
+        "narHash": "sha256-Lp4jPLFf3C5RY0cKJKYzHxbayKlVOvDWNSXUZk3b5Qo=",
         "owner": "hyprwm",
         "repo": "hyprwayland-scanner",
-        "rev": "8878ccd08042c994c55bf9dcf07ad1bf89c44530",
+        "rev": "21efccf6cac94a918e66b3bd714580a38d9541b6",
         "type": "github"
       },
       "original": {
@@ -2426,11 +2426,11 @@
         "systems": "systems_7"
       },
       "locked": {
-        "lastModified": 1797382177,
-        "narHash": "sha256-mYD7MdNQqB2YaGvjJ7WY2efGOG5+AKs1egfDltBObw0=",
+        "lastModified": 1797411579,
+        "narHash": "sha256-Q+DinobKs4Msp/U5FNIvcgSXtFzYQo84Qg69JwbBwtI=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "19214f9d8530791757f8e555f652ab83596627ff",
+        "rev": "7104f731bbee82e8a76aec09bbe63f765d08554f",
         "type": "github"
       },
       "original": {
@@ -2640,11 +2640,11 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1797323320,
-        "narHash": "sha256-8qJqPrX1h8g39GrcanZT6fGuDvFNPUciTb8TzhPVaFg=",
+        "lastModified": 1797395774,
+        "narHash": "sha256-cBvhODN6oLahQN5qVGiPF0yQZEDvz+75AWDK9j+dSrA=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "30e741a8dd6d9ea918a99f66389b17612e134145",
+        "rev": "0d3d742907b0f6f6bf9c5d1d2b68812a6dd704a6",
         "type": "github"
       },
       "original": {
@@ -3959,12 +3959,12 @@
         "terranix": "terranix"
       },
       "locked": {
-        "lastModified": 1797368497,
-        "narHash": "sha256-PKxVoCVL5SLSd/yXfvX+3NN9+ci356IC5w/mX1bOtnM=",
-        "rev": "17cc4bb316cff95be5c9df179a8d98dbd6531496",
-        "revCount": 21851,
+        "lastModified": 1797404840,
+        "narHash": "sha256-InuoVLfR0YwfglSF5C3GXniDjsfY4YbeU42JbCCvfTs=",
+        "rev": "6dd57d0a3d51df9686727dda575520767a7f9b7b",
+        "revCount": 21970,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.21851%2Brev-17cc4bb316cff95be5c9df179a8d98dbd6531496/01a27bc3-e34f-7e63-be8d-5804216e2de6/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.21970%2Brev-6dd57d0a3d51df9686727dda575520767a7f9b7b/01a27dd7-b19f-71a3-9a3e-90f9c763e409/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -4660,11 +4660,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797369373,
-        "narHash": "sha256-jLONJM47QgKXDOUU8MfTeBO0j4ilMSEM7tOV0RRseTc=",
+        "lastModified": 1797404252,
+        "narHash": "sha256-MjWVhhPcmJ4XR01ZtWt2qhhk7b/wcNjwQWZZK71N4Xk=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "bfaa6483e0a88b3f71ad888bb90301eb44a83e4e",
+        "rev": "4e50f8583c504ec76f270d7ad481f6e63ada0b30",
         "type": "github"
       },
       "original": {
