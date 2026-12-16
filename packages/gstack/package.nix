@@ -2,10 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  pkgsStatic,
   autoPatchelfHook,
   bun,
-  coreutils,
   nodejs,
   git,
   jq,
@@ -72,10 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [stdenv.cc.cc.lib];
 
-  # The /cso launcher is linked with -static, and a static glibc binary
-  # dlopens libgcc_s at runtime; musl doesn't.
-  env.CSO_CC = "${pkgsStatic.stdenv.cc}/bin/${pkgsStatic.stdenv.cc.targetPrefix}cc";
-
   # onnxruntime ships GPU execution providers that are only loaded on demand.
   autoPatchelfIgnoreMissingDeps = [
     "libcuda.so.1"
@@ -89,9 +83,9 @@ stdenv.mkDerivation (finalAttrs: {
     "libnvonnxparser.so.*"
   ];
 
-  # The compiled binaries are bun executables with the bundle appended, and
-  # the /cso launcher refuses a core whose sha256 changed after the build, so
-  # only the prebuilt native modules get patched.
+  # The compiled binaries are bun executables with the bundle appended, which
+  # stripping or patching would corrupt, so only the prebuilt native modules
+  # get patched.
   dontStrip = true;
   dontPatchELF = true;
   dontAutoPatchelf = true;
@@ -125,10 +119,6 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace $root/bin/gstack-browser-ensure \
       --replace-fail 'chromium.launch({ timeout: 30000, args })' \
                      'chromium.launch({ timeout: 30000, args, executablePath: process.env.GSTACK_CHROMIUM_PATH || undefined })'
-
-    substituteInPlace $root/scripts/build-cso.sh \
-      --replace-fail '[ -x /usr/bin/sha256sum ];then digest="$(/usr/bin/sha256sum' \
-                     '[ -x ${coreutils}/bin/sha256sum ];then digest="$(${coreutils}/bin/sha256sum'
 
     export HOME=$TMPDIR/home
     mkdir -p $HOME/.claude $HOME/.codex $HOME/.config/opencode
