@@ -42,7 +42,7 @@
 
     offlineCache = fetchYarnDeps {
       inherit yarnLock;
-      hash = "sha256-aitQqSp4Wjmo5kgQ51gOz8dxjXpI5xKlJSwK/aHzJjM=";
+      hash = "sha256-LyvWlKZp+VJ2hq/rsKQZmXvOunQJ4TIGvD4+KiG47gU=";
     };
 
     # yarnConfigHook insists the lockfile in the tree matches the one the offline
