@@ -20,13 +20,13 @@ let
   };
 in
   waybar.overrideAttrs (prev: {
-    version = "0.16.0-unstable-2026-12-08";
+    version = "0.16.0-unstable-2026-12-11";
 
     src = fetchFromGitHub {
       owner = "Alexays";
       repo = "Waybar";
-      rev = "96cfff67dbdcec8547baad819640078d849c26d6";
-      hash = "sha256-VhaT5Bc/VtNfXi5Bqy1Dj3zzIVzAvgyZgYAXD06gAT0=";
+      rev = "5be86bc23f09cb9ae8d73cff5c56aa50c669e1cc";
+      hash = "sha256-nLSYwV0n3lexgcA67nP1pPP0WDMaiV6vWQ9g7fgUrOM=";
     };
 
     versionCheckProgramArg = "--version";
