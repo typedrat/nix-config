@@ -94,6 +94,11 @@ in
       # Remove PDB debug files to save space
       find $out/share/${pname} -name '*.pdb' -delete
 
+      # .NET rolls forward to newer patch releases but never back, and the image
+      # is often built against a patch release nixpkgs does not have yet.
+      sed -i -E 's/("version": "[0-9]+\.[0-9]+)\.[0-9]+"/\1.0"/' \
+        $out/share/${pname}/Chaptarr.runtimeconfig.json
+
       makeWrapper $out/share/${pname}/Chaptarr $out/bin/Chaptarr \
         --set DOTNET_ROOT "${dotnetCorePackages.aspnetcore_10_0}/share/dotnet" \
         --prefix LD_LIBRARY_PATH : ${
