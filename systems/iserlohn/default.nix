@@ -223,6 +223,7 @@
       romm = {
         enable = true;
         storageDir = "/mnt/media/games/library";
+        resourcesDir = "/mnt/media/games/romm-resources";
 
         metadataProviders = {
           hasheous.enable = true;

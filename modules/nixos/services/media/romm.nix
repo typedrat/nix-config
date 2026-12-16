@@ -19,6 +19,8 @@
 
   libraryDir = "${cfg.dataDir}/library";
   separateStorage = cfg.storageDir != libraryDir;
+  resourcesMountPoint = "${cfg.dataDir}/resources";
+  separateResources = cfg.resourcesDir != resourcesMountPoint;
 in {
   options.rat.services.romm = {
     enable = options.mkEnableOption "RomM";
@@ -41,6 +43,17 @@ in {
         The RomM library root, also holding the igir-related directories.
         RomM only reads its library from `''${dataDir}/library`, so any other
         location (e.g. on a ZFS array) is bind-mounted there.
+      '';
+    };
+
+    resourcesDir = options.mkOption {
+      type = types.str;
+      default = resourcesMountPoint;
+      defaultText = lib.literalExpression ''"''${config.rat.services.romm.dataDir}/resources"'';
+      description = ''
+        Where the cover art, manuals and screenshots RomM downloads are kept.
+        RomM only uses `''${dataDir}/resources`, so any other location is
+        bind-mounted there. It must be on a persistent mount.
       '';
     };
 
@@ -355,6 +368,19 @@ in {
       # The module would chown the mountpoint to romm:romm 0750, which lands on
       # the shared storage root once the bind is in place.
       systemd.tmpfiles.settings."10-romm".${libraryDir} = lib.mkForce {};
+    })
+
+    (modules.mkIf (cfg.enable && separateResources) {
+      fileSystems.${resourcesMountPoint} = {
+        device = cfg.resourcesDir;
+        fsType = "none";
+        options =
+          ["bind"]
+          ++ lib.optional config.boot.zfs.enabled "x-systemd.after=zfs-mount.service";
+      };
+
+      # Without the mount, RomM would download everything again into dataDir.
+      systemd.services.romm.unitConfig.RequiresMountsFor = [resourcesMountPoint];
     })
 
     # RomM reads a local LaunchBox tree (Data/Platforms/*.xml, Images, Manuals)
