@@ -67,6 +67,10 @@ in {
                 };
               };
 
+            codex = layerOptions "for Codex only";
+
+            antigravity-cli = layerOptions "for Antigravity CLI only";
+
             claude-code =
               layerOptions "for Claude Code only"
               // {
