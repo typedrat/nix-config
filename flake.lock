@@ -2425,11 +2425,11 @@
         "systems": "systems_7"
       },
       "locked": {
-        "lastModified": 1797417168,
-        "narHash": "sha256-9rLlMG/7QfJX3/jfY4Pcw+LwRQSejqrda++hTE7+9to=",
+        "lastModified": 1797466257,
+        "narHash": "sha256-cd/GUxQE+ODsSgVeCuo190BjxawKL6IcI2RjtasENCw=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "95787d2e992a3d33f8908542d1dc873c72012e02",
+        "rev": "b6fdccb5472fc051618892c53d1b91872a4ef796",
         "type": "github"
       },
       "original": {
@@ -2639,11 +2639,11 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1797449213,
-        "narHash": "sha256-CVVSG6egbbgAZgehcWCrbmwcV/ug8/LTp8nzsI1foZg=",
+        "lastModified": 1797466273,
+        "narHash": "sha256-jIylZe8ZXlwZYHPqLQH8t7+hAFeIMlr8BPoQm1g8HJY=",
         "owner": "FlameFlag",
         "repo": "nixcord",
-        "rev": "6c1a03200b6284a90478f5378fb56fccfd32f167",
+        "rev": "da8c73cb59a36564e815a04cbfb106f8611a71fd",
         "type": "github"
       },
       "original": {
@@ -3945,12 +3945,12 @@
         "terranix": "terranix"
       },
       "locked": {
-        "lastModified": 1797404840,
-        "narHash": "sha256-InuoVLfR0YwfglSF5C3GXniDjsfY4YbeU42JbCCvfTs=",
-        "rev": "6dd57d0a3d51df9686727dda575520767a7f9b7b",
-        "revCount": 21970,
+        "lastModified": 1797450862,
+        "narHash": "sha256-PqAk7NNld9levrPpV4ygW299ckgsQuRY8HYfM/5E0KE=",
+        "rev": "9d1c8bc4a3b62a3e1c12c5316059b1b5bedec68f",
+        "revCount": 21971,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.21970%2Brev-6dd57d0a3d51df9686727dda575520767a7f9b7b/01a27dd7-b19f-71a3-9a3e-90f9c763e409/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.21971%2Brev-9d1c8bc4a3b62a3e1c12c5316059b1b5bedec68f/01a28097-0c16-7ce2-8b2f-5b8c1754ef5a/source.tar.gz"
       },
       "original": {
         "type": "tarball",
