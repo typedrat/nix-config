@@ -49,6 +49,17 @@
     else lib.nameValuePair "${root}/skills/${name}/SKILL.md" {text = source;};
 in {
   config = modules.mkIf (cliCfg.enable && cliCfg.ai.enable) {
+    # Used only for MCP servers, merged into ~/.gemini/config/mcp_config.json
+    # at activation because Antigravity CLI writes that file too. Removing a
+    # server here does not remove it from the file.
+    programs.antigravity-cli = {
+      enable = true;
+      # ai.nix installs Antigravity CLI inside the agent slice.
+      package = null;
+      mutableSettings = true;
+      enableMcpIntegration = true;
+    };
+
     home.file = lib.mkMerge [
       (modules.mkIf (effective.context != "") {
         "${root}/AGENTS.md" = textOrSource effective.context;

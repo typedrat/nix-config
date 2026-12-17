@@ -304,14 +304,18 @@ Codex gets them through `modules/home-manager/cli/codex.nix`
 (home-manager's `programs.codex`, with `package = null` because `ai.nix`
 installs Codex in the agent slice). Codex's `rules/` holds command-approval
 policy, not instructions, so the rules are appended to `~/.codex/AGENTS.md`
-after the context. `config.toml` is left alone; the Codex desktop application
-writes to it.
+after the context. The Codex desktop application also writes `config.toml`, so
+`mutableSettings` merges the shared MCP servers into it at activation (the
+shared `linear-server` under Codex's existing name, `linear`). A server
+removed from Nix stays in the file until deleted by hand.
 
 Antigravity CLI gets them through `modules/home-manager/cli/antigravity-cli.nix`,
 which writes `~/.gemini/config/{AGENTS.md,rules/,skills/}` directly: that is
 the global root `agy` 1.5 reads, and home-manager's `programs.antigravity-cli`
 puts skills elsewhere. A rule without frontmatter gets `trigger: always_on`,
-since Antigravity otherwise loads it only on request.
+since Antigravity otherwise loads it only on request. That home-manager module
+is enabled (without a package) only to merge the shared MCP servers into
+`~/.gemini/config/mcp_config.json` with `mutableSettings`.
 
 Claude Code gets the merged values through
 `modules/home-manager/cli/development/claude-code.nix`, plus its own
