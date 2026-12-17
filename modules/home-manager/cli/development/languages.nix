@@ -155,7 +155,16 @@ in {
           ];
         };
       }
-      {${cacheRoot}.directories = [".cache/ms-playwright" ".cache/cargo" ".cache/turbo"];}
+      {
+        ${cacheRoot}.directories = [
+          ".cache/ms-playwright"
+          ".cache/cargo"
+          ".cache/turbo"
+          # Lean toolchains. Not ELAN_HOME: editors started outside the login
+          # shell would miss it and fall back to ~/.elan.
+          ".elan"
+        ];
+      }
     ]);
 
     # Build caches otherwise land inside each checkout, where they churn the

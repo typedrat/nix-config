@@ -7,7 +7,9 @@
   lib,
   ...
 }: let
-  inherit (lib.modules) mkIf;
+  inherit (lib.modules) mkIf mkMerge;
+  impermanenceCfg = osConfig.rat.impermanence;
+  inherit (impermanenceCfg) persistDir cacheRoot;
 
   codexDesktop = let
     selection = import "${inputs.codex-desktop-linux}/nix/package-selection.nix" {
@@ -55,6 +57,17 @@ in {
   ];
 
   config = mkIf (osConfig.rat.gui.enable && osConfig.rat.gui.chat.enable) {
+    home.persistence = mkIf impermanenceCfg.home.enable (mkMerge [
+      {
+        ${persistDir}.directories = [
+          ".config/Codex"
+          ".local/state/codex-desktop"
+        ];
+      }
+      # The runtime Desktop downloads on first start.
+      {${cacheRoot}.directories = [".cache/codex-runtimes"];}
+    ]);
+
     # A custom feature set: this builds codex-desktop locally rather than
     # pulling the prebuilt default from codex-desktop-linux.cachix.org.
     programs.codexDesktopLinux = {

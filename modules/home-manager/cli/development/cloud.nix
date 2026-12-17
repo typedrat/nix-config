@@ -91,6 +91,7 @@ in {
             ".cloudflared"
             ".config/gcloud"
             ".config/terraform"
+            ".config/stripe"
           ];
         };
       }
