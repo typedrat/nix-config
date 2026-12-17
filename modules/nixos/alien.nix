@@ -35,6 +35,7 @@ in {
       libxcb
       libxkbcommon
       mesa
+      ncurses
       nspr
       nss
       pango
