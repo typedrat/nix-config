@@ -140,7 +140,6 @@
         enable = options.mkEnableOption "graphical development tools" // {default = true;};
         vscode.enable = options.mkEnableOption "VS Code" // {default = true;};
         zed.enable = options.mkEnableOption "Zed editor" // {default = true;};
-        delta.enable = options.mkEnableOption "Delta agent workspace and its CLI" // {default = true;};
         imhex.enable = options.mkEnableOption "ImHex" // {default = true;};
         wireshark.enable = options.mkEnableOption "Wireshark, with packet capture rights";
       };

@@ -12,7 +12,6 @@
   developmentCfg = guiCfg.development or {};
 in {
   imports = [
-    ./delta.nix
     ./ghidra.nix
     ./imhex.nix
     ./vscode.nix

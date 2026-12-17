@@ -251,14 +251,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Delta, Zed Industries' agent workspace: the desktop application and CLI.
-    # nixpkgs has to match the system's, or Mesa's drivers fail to load against
-    # an older glibc.
-    delta = {
-      url = "github:zed-industries/delta-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Handy: free, offline, extensible speech-to-text
     handy = {
       url = "github:cjpais/Handy";
