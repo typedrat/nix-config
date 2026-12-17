@@ -81,6 +81,7 @@ in {
           "posthog@anthropic-plugin-directory" = true;
           "modern-web-guidance@googlechrome" = true;
           "synapdeck@synapdeck" = true;
+          "delta@zed-industries" = true;
           "frontend-design@claude-plugins-official" = false;
           "code-review@claude-plugins-official" = false;
           "productivity@synced" = false;
@@ -100,6 +101,7 @@ in {
             googlechrome = "GoogleChrome/modern-web-guidance";
             reva = "cyberkaida/reverse-engineering-assistant";
             synapdeck = "synapdeck/skills";
+            zed-industries = "zed-industries/delta-claude";
           };
       };
     };
