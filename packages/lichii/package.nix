@@ -108,13 +108,13 @@
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "lichii";
-    version = "650";
+    version = "715";
 
     src = fetchFromGitHub {
       owner = "zortos293";
       repo = "Lichii";
       tag = "build-${finalAttrs.version}";
-      hash = "sha256-EvLkLZzHutxA2Pq+uKWa3fRj/Edo5K5CF2b1x8/gV30=";
+      hash = "sha256-D36vXwcvu13KvbZGhQQ1nG56qfP5Bv06OV49sZft6gY=";
     };
 
     strictDeps = true;
