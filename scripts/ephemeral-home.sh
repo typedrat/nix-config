@@ -17,23 +17,30 @@
 set -euo pipefail
 
 home="${HOME:?HOME is not set}"
+home_device="$(stat -c %d "$home")"
 
 # Collect ephemeral files:
 #   -xdev:  stay on the same filesystem, skipping bind mounts from /persist
 #   -not -type d: skip directories themselves (we care about files/symlinks)
-#   Then filter out symlinks whose target starts with /nix or /persist.
+#   Then drop bind-mounted files and symlinks into /nix or /persist.
 mapfile -t files < <(
   find "$home" -xdev -not -type d 2>/dev/null | while IFS= read -r path; do
-    # Keep non-symlinks (real ephemeral files)
     if [[ ! -L "$path" ]]; then
-      printf '%s\n' "$path"
+      # -xdev stops find descending into a bind mount but still lists a
+      # bind-mounted file, which reports the device of the filesystem it
+      # comes from.
+      [[ "$(stat -c %d "$path" 2>/dev/null)" == "$home_device" ]] &&
+        printf '%s\n' "$path"
       continue
     fi
-    # For symlinks, check where they point
-    target="$(readlink -f "$path" 2>/dev/null || true)"
-    case "$target" in
-      /nix/*|/persist/*) ;; # managed — skip
-      *) printf '%s\n' "$path" ;; # ephemeral symlink
+    # Home Manager links go through the store even when they end somewhere
+    # persisted, so the first hop decides whether a link is managed.
+    case "$(readlink "$path" 2>/dev/null || true)" in
+      /nix/*|/persist/*) continue ;;
+    esac
+    case "$(readlink -f "$path" 2>/dev/null || true)" in
+      /nix/*|/persist/*) ;;
+      *) printf '%s\n' "$path" ;;
     esac
   done
 )
