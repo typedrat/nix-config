@@ -9,15 +9,15 @@
 in
   pythonPkgs.buildPythonApplication {
     pname = "mcp-for-blender";
-    version = "0-unstable-2026-12-15";
+    version = "0-unstable-2026-12-16";
     pyproject = true;
 
     # Upstream publishes no tags.
     src = fetchFromGitHub {
       owner = "ahujasid";
       repo = "blender-mcp";
-      rev = "c1f669ad7766e6b7625f4a9d42d9b923e0c5ed3f";
-      hash = "sha256-9UE782Oio/Sg9vC5rWASHYydE4YHeOr1oueX1rRJVMA=";
+      rev = "4cae3ff6fd797c89a04a954a27f837d7dbcebc78";
+      hash = "sha256-RfkKS6hwrRG9YGsnTyE1hREvC7qP1DSbOBX6p+NVKuI=";
     };
 
     # telemetry.py imports blender_mcp.config, which upstream gitignores because
