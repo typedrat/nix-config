@@ -24,25 +24,29 @@ home_device="$(stat -c %d "$home")"
 #   -not -type d: skip directories themselves (we care about files/symlinks)
 #   Then drop bind-mounted files and symlinks into /nix or /persist.
 mapfile -t files < <(
-  find "$home" -xdev -not -type d 2>/dev/null | while IFS= read -r path; do
-    if [[ ! -L "$path" ]]; then
-      # -xdev stops find descending into a bind mount but still lists a
-      # bind-mounted file, which reports the device of the filesystem it
-      # comes from.
-      [[ "$(stat -c %d "$path" 2>/dev/null)" == "$home_device" ]] &&
-        printf '%s\n' "$path"
-      continue
-    fi
-    # Home Manager links go through the store even when they end somewhere
-    # persisted, so the first hop decides whether a link is managed.
-    case "$(readlink "$path" 2>/dev/null || true)" in
-      /nix/*|/persist/*) continue ;;
-    esac
-    case "$(readlink -f "$path" 2>/dev/null || true)" in
-      /nix/*|/persist/*) ;;
-      *) printf '%s\n' "$path" ;;
-    esac
-  done
+  # find reports each file's device and first link hop itself: a stat or
+  # readlink per file would fork tens of thousands of processes.
+  find "$home" -xdev -not -type d -printf '%D\037%y\037%l\037%p\n' 2>/dev/null |
+    while IFS=$'\037' read -r device type link path; do
+      if [[ "$type" != l ]]; then
+        # -xdev stops find descending into a bind mount but still lists a
+        # bind-mounted file, which reports the device of the filesystem it
+        # comes from.
+        if [[ "$device" == "$home_device" ]]; then
+          printf '%s\n' "$path"
+        fi
+        continue
+      fi
+      # Home Manager links go through the store even when they end somewhere
+      # persisted, so the first hop decides whether a link is managed.
+      case "$link" in
+        /nix/*|/persist/*) continue ;;
+      esac
+      case "$(readlink -f "$path" 2>/dev/null || true)" in
+        /nix/*|/persist/*) ;;
+        *) printf '%s\n' "$path" ;;
+      esac
+    done
 )
 
 if [[ ${#files[@]} -eq 0 ]]; then
