@@ -11,13 +11,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "configarr";
-  version = "1.41.1";
+  version = "1.42.0";
 
   src = fetchFromGitHub {
     owner = "raydak-labs";
     repo = "configarr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+LCNmmOeR6SZaH9rcEnHmcc6ENDbd/8BhwWlJyyrp50=";
+    hash = "sha256-+GA9i6R4dThsYFmyD+2nViKUYnUn9+9CA2gpzv3feDk=";
   };
 
   nativeBuildInputs = [
@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_10;
     fetcherVersion = 3;
-    hash = "sha256-fhq0IcKskW9oHnIK9p9cLvXrleyS/HPgxii9rPQwcYs=";
+    hash = "sha256-dDyVEtJ5dPKGiFB+wBFYQRwbKJtGnpFrPI1AjVIdE7s=";
   };
 
   buildPhase = ''
