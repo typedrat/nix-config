@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "garrytan";
     repo = "gstack";
-    rev = "d5d6f97bfceb50b91f5aa6b0386ccad2fd577d40";
-    hash = "sha256-1YGzyMea/cShe/VZD4JFMljahM5+NTBA7ZmKlUPTwsY=";
+    rev = "c73137881000ab21ce040c377ffb8bc756650ab3";
+    hash = "sha256-cZEd/J8HHJ8NFADSila7+7jtvb0Ek3gkzXwo3r/p4x8=";
   };
 
   # bun only installs the optional native packages (sharp, onnxruntime, ngrok)
