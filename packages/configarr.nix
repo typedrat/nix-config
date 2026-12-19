@@ -11,13 +11,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "configarr";
-  version = "1.42.0";
+  version = "1.43.0";
 
   src = fetchFromGitHub {
     owner = "raydak-labs";
     repo = "configarr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+GA9i6R4dThsYFmyD+2nViKUYnUn9+9CA2gpzv3feDk=";
+    hash = "sha256-RmDQttn6qfZbTTO5o68cjuFI0KgsWK9G8B56ehy/Wp8=";
   };
 
   nativeBuildInputs = [

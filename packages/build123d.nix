@@ -13,14 +13,14 @@
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "build123d";
-  version = "0.14.0";
+  version = "0.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gumyr";
     repo = "build123d";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LAQexd2HoN6toKeE1RJas4tVbBF1UqXtDc74FYzx2no=";
+    hash = "sha256-32BWdH8tyPyHSwyiFA4LvoGEqLawxRXW9K4W2DGqi60=";
   };
 
   # setuptools_scm derives the version from git metadata that the tarball drops.
