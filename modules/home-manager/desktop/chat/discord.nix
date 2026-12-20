@@ -18,10 +18,9 @@ in {
     programs.nixcord = {
       enable = true;
 
-      # Vesktop is the preferred client; disable the bundled Discord package.
-      discord = {
+      discord.electron = {
         enable = true;
-        equicord.enable = true;
+        clientMod = "equicord";
         krisp.enable = true;
       };
 
