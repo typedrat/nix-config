@@ -2,7 +2,6 @@
   config,
   osConfig,
   inputs,
-  inputs',
   pkgs,
   lib,
   ...
@@ -11,18 +10,9 @@
   impermanenceCfg = osConfig.rat.impermanence;
   inherit (impermanenceCfg) persistDir cacheRoot;
 
-  codexDesktop = let
-    selection = import "${inputs.codex-desktop-linux}/nix/package-selection.nix" {
-      cfg = config.programs.codexDesktopLinux // {package = null;};
-      inherit lib;
-      flakePackages = inputs'.codex-desktop-linux.packages;
-    };
-  in
-    selection.package;
-
   # The CLI inside the configured Desktop build. The remote-control service
   # runs this same binary, so Desktop and the service share a protocol version.
-  bundledCodex = "${codexDesktop}/opt/codex-desktop/resources/codex";
+  bundledCodex = lib.getExe config.programs.codexDesktopLinux.bundledCliPackage;
 
   codexWsProxy = pkgs.writers.writePython3Bin "codex-app-server-ws-proxy" {
     libraries = [pkgs.python3Packages.websockets];
@@ -72,7 +62,6 @@ in {
     # pulling the prebuilt default from codex-desktop-linux.cachix.org.
     programs.codexDesktopLinux = {
       enable = true;
-      package = codexDesktop;
 
       # Agentic desktop control (native Hyprland windowing backend).
       computerUseUi.enable = true;
