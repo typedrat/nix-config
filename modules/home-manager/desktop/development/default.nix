@@ -12,6 +12,7 @@
   developmentCfg = guiCfg.development or {};
 in {
   imports = [
+    ./android.nix
     ./ghidra.nix
     ./imhex.nix
     ./vscode.nix
@@ -21,7 +22,6 @@ in {
 
   config = modules.mkIf (guiCfg.enable && developmentCfg.enable) {
     home.packages = with pkgs; [
-      qtscrcpy
       virt-manager
 
       # Its launcher appends a plain perf to PATH, which would record without

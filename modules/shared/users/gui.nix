@@ -138,6 +138,7 @@
 
       development = {
         enable = options.mkEnableOption "graphical development tools" // {default = true;};
+        android.enable = options.mkEnableOption "Android Studio, adb and scrcpy" // {default = true;};
         vscode.enable = options.mkEnableOption "VS Code" // {default = true;};
         zed.enable = options.mkEnableOption "Zed editor" // {default = true;};
         imhex.enable = options.mkEnableOption "ImHex" // {default = true;};
