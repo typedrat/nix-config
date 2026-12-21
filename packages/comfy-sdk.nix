@@ -6,14 +6,14 @@
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "comfy-sdk";
-  version = "0.7.0";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Comfy-Org";
     repo = "comfy-python-sdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EZoXuD16KMzdSW+Nhq/8WnnSGgNNi0fDNLqO/XTC41g=";
+    hash = "sha256-AThEZDjV1l/kw0J9gikApSMWNQ4OJUyl6KA7modWbWk=";
   };
 
   # Upstream ships a placeholder version for its release pipeline to fill in.
