@@ -142,8 +142,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     promptOverrides = fetchFromGitHub {
       owner = "skrabe";
       repo = "lobotomized-claude-code";
-      rev = "40aca37db5a1f29275e7be4ce5eeb85809b18bd3";
-      hash = "sha256-gGI2KbdhXfGy4mN9AcAuDb6dNMI38ZLYX0Gosg4Aapk=";
+      rev = "aff0f72eaff23b2b2e6d3b78698fbe1f297b2480";
+      hash = "sha256-mZ8+VOFEoDnx6WpLLXQSnulca5D3VHekfmhUXS/WyWg=";
     };
 
     updateScript = ./update.sh;
