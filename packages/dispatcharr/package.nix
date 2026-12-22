@@ -10,13 +10,13 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "dispatcharr";
-  version = "0.34.1";
+  version = "0.35.0";
 
   src = fetchFromGitHub {
     owner = "Dispatcharr";
     repo = "Dispatcharr";
     tag = "v${version}";
-    hash = "sha256-hOAzNLMFHAI2HSRZ5q2ogoc+FkAK4s1kYKjuV1NUd+0=";
+    hash = "sha256-tK60dBfoU0KPEHClxlngPtaTOQHNB5vCQcw8a5+nJx4=";
   };
 
   frontend = buildNpmPackage {
@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication rec {
     # Peer dependency conflicts with React 19 vs packages expecting React 16-18
     npmFlags = ["--legacy-peer-deps"];
 
-    npmDepsHash = "sha256-e9RjdMVqSshNCXQq11lYY03oNm05T89P3J5WYuwMrME=";
+    npmDepsHash = "sha256-j++chmZVdYc6FNydBBdfp9bkX/MMYdjVbf1HAqjCvHU=";
     forceGitDeps = true;
     makeCacheWritable = true;
 
