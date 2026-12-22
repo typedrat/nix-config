@@ -12,7 +12,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tweakcc-fixed";
-  version = "2.11.4";
+  version = "2.11.5";
 
   # Tracks skrabe/tweakcc-fixed upstream. We previously pinned a typedrat fork
   # carrying a \uXXXX-escape fix for injected non-ASCII glyphs (raw multibyte
@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "skrabe";
     repo = "tweakcc-fixed";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-G6KCYyx1l2oPZPsRjuT27EmZFxFkvvroJpXs3o07/1c=";
+    hash = "sha256-00mMSdtOMybfv60bFHoSqF/Y8hBm7qKhCEUvSKBcoTU=";
   };
 
   # Repacking a Bun single-file executable appends the rebuilt .bun after the
@@ -142,8 +142,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     promptOverrides = fetchFromGitHub {
       owner = "skrabe";
       repo = "lobotomized-claude-code";
-      rev = "40aca37db5a1f29275e7be4ce5eeb85809b18bd3";
-      hash = "sha256-gGI2KbdhXfGy4mN9AcAuDb6dNMI38ZLYX0Gosg4Aapk=";
+      rev = "aff0f72eaff23b2b2e6d3b78698fbe1f297b2480";
+      hash = "sha256-mZ8+VOFEoDnx6WpLLXQSnulca5D3VHekfmhUXS/WyWg=";
     };
 
     updateScript = ./update.sh;
