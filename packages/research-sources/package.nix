@@ -11,14 +11,14 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "research-sources";
-  version = "0.5.1";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SamuelZ12";
     repo = "research-sources";
     rev = "v${version}";
-    hash = "sha256-5P73b4Z2394CM2P5VwjDGStdGZqfLGKhf4/eDU1f6Ok=";
+    hash = "sha256-2HN9Xl2i1xtgStxvnMBy/FK3MHda7FhnIDEll/VPZSo=";
   };
 
   build-system = [python3Packages.uv-build];
