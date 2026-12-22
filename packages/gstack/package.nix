@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "garrytan";
     repo = "gstack";
-    rev = "d5ab893c19af8ea443e53205a27065e6b5a33af4";
-    hash = "sha256-4wt5Ii8R5bqRqtEd1a1M9OVZgBPFH1/y9t4LjEi0cLs=";
+    rev = "fab7520ebf22c2d5fac7dbe51363b72f4098b49c";
+    hash = "sha256-JX2pZ+YlpHN/T93HSGe2bWK4tapUrgVIRGeF6AVzh1Y=";
   };
 
   # bun only installs the optional native packages (sharp, onnxruntime, ngrok)
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     dontFixup = true;
 
-    outputHash = "sha256-Eu5m/s2CKzSG3pMSNPDj9nUGN6IiFwq6gLOnUp9lyu0=";
+    outputHash = "sha256-/U29ehRxOy+X+lHvj1vUbIWtAf1urKn4UIGSfh6mK9A=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
@@ -113,12 +113,6 @@ stdenv.mkDerivation (finalAttrs: {
     find $root/node_modules -mindepth 2 -maxdepth 2 -type d \
       \( -name '*-musl' -o -name '*linuxmusl*' \) -exec rm -rf {} +
     patchShebangs $root
-
-    # The browser probe launches Playwright's own Chromium and installs one
-    # when that fails; honor a configured Chromium instead.
-    substituteInPlace $root/bin/gstack-browser-ensure \
-      --replace-fail 'chromium.launch({ timeout: 30000, args })' \
-                     'chromium.launch({ timeout: 30000, args, executablePath: process.env.GSTACK_CHROMIUM_PATH || undefined })'
 
     export HOME=$TMPDIR/home
     mkdir -p $HOME/.claude $HOME/.codex $HOME/.config/opencode
