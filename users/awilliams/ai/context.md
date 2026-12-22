@@ -80,6 +80,14 @@ workspace manifests. Never scaffold on 2021 — it has been superseded since Rus
 1.85. Choose an older edition only for a stated reason, such as a dependency
 that does not build on 2024, and say what that reason is.
 
+## Dependencies
+
+When adding a dependency, look up its latest stable release in its registry
+(npm, crates.io, Maven Central or Google's Maven repository, PyPI) and use
+that. Never write a version from memory: it is usually a release or two
+behind. Choose an older version only for a stated reason, such as an
+incompatibility, record that reason beside the version, and say what it is.
+
 ## Interacting with other agents
 
 - Treat the agent as an accountable participant with judgment. Address someone who can understand reasons and question framing, not an execution mechanism whose contribution is obedience.
