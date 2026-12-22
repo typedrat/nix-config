@@ -49,6 +49,18 @@
       flake = false;
     };
 
+    # claude-code: 2.1.353 -> 2.1.354 (NixOS/nixpkgs#605669)
+    nixpkgs-patch-605669 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/605669.diff?full_index=1";
+      flake = false;
+    };
+
+    # claude-code: 2.1.354 -> 2.1.355 (NixOS/nixpkgs#605939)
+    nixpkgs-patch-605939 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/605939.diff?full_index=1";
+      flake = false;
+    };
+
     #endregion
 
     #region home-manager patches

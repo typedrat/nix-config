@@ -1,7 +1,7 @@
 {
-  "ccVersion": "2.1.353",
+  "ccVersion": "2.1.355",
   "ccInstallationPath": null,
-  "lastModified": "2026-12-22T00:51:18.082Z",
+  "lastModified": "2026-12-22T22:25:07.054Z",
   "changesApplied": false,
   "settings": {
     "themes": [
@@ -696,7 +696,6 @@
       "mcpServerBatchSize": null,
       "statuslineThrottleMs": null,
       "statuslineUseFixedInterval": false,
-      "tableFormat": "default",
       "enableSwarmMode": true,
       "enableSessionMemory": true,
       "enableDreamMode": true,
@@ -709,12 +708,9 @@
       "suppressNativeInstallerWarning": false,
       "filterScrollEscapeSequences": false,
       "enableContextLimitOverride": false,
-      "enableVoiceMode": false,
-      "enableVoiceConciseOutput": true,
       "enableChannelsMode": true,
       "maxEffortDefault": false,
       "suppressDeferredTools": false,
-      "claudemdContextOncePerConversation": true,
       "swapRipgrepForFff": false,
       "autonomousOperationAllModels": false,
       "disableAgentSummaries": false,

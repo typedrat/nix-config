@@ -3002,6 +3002,30 @@
         "url": "https://github.com/NixOS/nixpkgs/pull/605051.diff?full_index=1"
       }
     },
+    "nixpkgs-patch-605669": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-+04JpGnebEcvrBfZ2gPkx7DJiJH2JESbSxmxRH9QMpc=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/605669.diff?full_index=1"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/605669.diff?full_index=1"
+      }
+    },
+    "nixpkgs-patch-605939": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-3wlvGDoXzyhCjGzglO/alN+7yWJDFh1+9VwnkGHmFeM=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/605939.diff?full_index=1"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/605939.diff?full_index=1"
+      }
+    },
     "nixpkgs-qbittorrent": {
       "locked": {
         "lastModified": 1792502884,
@@ -3630,6 +3654,8 @@
         "nixpkgs-patch-603529": "nixpkgs-patch-603529",
         "nixpkgs-patch-604080": "nixpkgs-patch-604080",
         "nixpkgs-patch-605051": "nixpkgs-patch-605051",
+        "nixpkgs-patch-605669": "nixpkgs-patch-605669",
+        "nixpkgs-patch-605939": "nixpkgs-patch-605939",
         "nixpkgs-qbittorrent": "nixpkgs-qbittorrent",
         "nixvirt": "nixvirt",
         "orca-slicer-nanashi": "orca-slicer-nanashi",

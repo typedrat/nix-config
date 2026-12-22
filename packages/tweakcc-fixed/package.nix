@@ -12,7 +12,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tweakcc-fixed";
-  version = "2.11.5";
+  version = "2.11.7";
 
   # Tracks skrabe/tweakcc-fixed upstream. We previously pinned a typedrat fork
   # carrying a \uXXXX-escape fix for injected non-ASCII glyphs (raw multibyte
@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "skrabe";
     repo = "tweakcc-fixed";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-00mMSdtOMybfv60bFHoSqF/Y8hBm7qKhCEUvSKBcoTU=";
+    hash = "sha256-9IeCCbcCaELHSQSbTKCJb72hVt7MUvrx0IhsOqA7Jck=";
   };
 
   # Repacking a Bun single-file executable appends the rebuilt .bun after the
@@ -103,6 +103,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postBuild
   '';
 
+  # Bun's compiled code uses fixed displacements into the program tables.
+  # A bad layout can pass --version and still segfault during a session.
+  doCheck = true;
+  checkPhase = ''
+    runHook preCheck
+
+    pnpm exec vitest run src/aot
+
+    runHook postCheck
+  '';
+
   # Drop dev dependencies and non-deterministic / unnecessary files.
   preInstall = ''
     # prune re-checks the lockfile against pnpm's supply-chain policies, and the
@@ -142,8 +153,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     promptOverrides = fetchFromGitHub {
       owner = "skrabe";
       repo = "lobotomized-claude-code";
-      rev = "aff0f72eaff23b2b2e6d3b78698fbe1f297b2480";
-      hash = "sha256-mZ8+VOFEoDnx6WpLLXQSnulca5D3VHekfmhUXS/WyWg=";
+      rev = "cfb045117476c25d907f980392a018674f78e506";
+      hash = "sha256-GHl0Lx+hvLZ3PpoZxSJG0mLR9+ZD/OFMVOnuKSNUt6c=";
     };
 
     updateScript = ./update.sh;
