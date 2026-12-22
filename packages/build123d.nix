@@ -3,24 +3,27 @@
   python3Packages,
   fetchFromGitHub,
   bd-materials,
-  cadquery-ocp-novtk,
   lib3mf-python,
+  liberation_ttf,
+  makeFontsConf,
+  nanocct,
   ocp-gordon,
   ocpsvg,
   threejs-materials,
   trianglesolver,
+  writableTmpDirAsHomeHook,
   nix-update-script,
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "build123d";
-  version = "0.14.0";
+  version = "0.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gumyr";
     repo = "build123d";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LAQexd2HoN6toKeE1RJas4tVbBF1UqXtDc74FYzx2no=";
+    hash = "sha256-32BWdH8tyPyHSwyiFA4LvoGEqLawxRXW9K4W2DGqi60=";
   };
 
   # setuptools_scm derives the version from git metadata that the tarball drops.
@@ -42,13 +45,21 @@ python3Packages.buildPythonPackage (finalAttrs: {
   postPatch = ''
     substituteInPlace tests/test_importers.py \
       --replace-fail "lambda: download(url)" 'lambda: b""'
+
+    # text.py points fontconfig at /etc/fonts even when the environment already
+    # names a configuration.
+    substituteInPlace src/build123d/text.py \
+      --replace-fail 'os.environ["FONTCONFIG_FILE"] = "/etc/fonts/fonts.conf"' \
+                     'os.environ.setdefault("FONTCONFIG_FILE", "/etc/fonts/fonts.conf")' \
+      --replace-fail 'os.environ["FONTCONFIG_PATH"] = "/etc/fonts/"' \
+                     'os.environ.setdefault("FONTCONFIG_PATH", "/etc/fonts/")'
   '';
 
   dependencies =
     [
       bd-materials
-      cadquery-ocp-novtk
       lib3mf-python
+      nanocct
       ocp-gordon
       ocpsvg
       threejs-materials
@@ -68,12 +79,17 @@ python3Packages.buildPythonPackage (finalAttrs: {
       webcolors
     ]);
 
+  # Without an outline font to stand in for Arial, text falls back to a bundled
+  # single-line font whose glyphs have no faces.
+  env.FONTCONFIG_FILE = makeFontsConf {fontDirectories = [liberation_ttf];};
+
   # Deliberately no pytest-xdist: pytestCheckHook would then hand pytest a
   # --numprocesses, and several tests round-trip through a shared "test.step" in
   # the working directory, so they delete each other's files at random.
-  nativeCheckInputs = with python3Packages; [
-    packaging
-    pytestCheckHook
+  nativeCheckInputs = [
+    python3Packages.packaging
+    python3Packages.pytestCheckHook
+    writableTmpDirAsHomeHook
   ];
 
   disabledTests = [
@@ -82,9 +98,6 @@ python3Packages.buildPythonPackage (finalAttrs: {
     # Fetches a NIST STEP archive itself rather than in setUpClass, so the
     # stub above doesn't cover it.
     "test_unnamed_component"
-    # Runs examples/clock.py, whose bold Text dies without a traceback when
-    # the sandbox offers no fontconfig configuration.
-    "test_clock"
   ];
 
   disabledTestPaths = [
@@ -108,6 +121,6 @@ python3Packages.buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/gumyr/build123d/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [];
-    platforms = lib.intersectLists cadquery-ocp-novtk.meta.platforms lib3mf-python.meta.platforms;
+    platforms = lib.intersectLists nanocct.meta.platforms lib3mf-python.meta.platforms;
   };
 })

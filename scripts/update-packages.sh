@@ -49,9 +49,8 @@ mapfile -t packages < <(
 # `nix-update --use-update-script` runs the script inside
 # `mkShell { inputsFrom = [pkg]; }`, which builds every build input first. When
 # the script is nix-update-script that shell is pure overhead, and for packages
-# with uncached heavy inputs (build123d pulls in cadquery-ocp-novtk) it outlives
-# a CI runner. Record those scripts' arguments so nix-update can be called
-# directly instead.
+# with uncached heavy inputs it outlives a CI runner. Record those scripts'
+# arguments so nix-update can be called directly instead.
 nix_update_args=$(mktemp)
 trap 'rm -f "$nix_update_args"' EXIT
 # shellcheck disable=SC2016 # ${n} is Nix interpolation, not shell
