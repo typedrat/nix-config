@@ -3,8 +3,8 @@
   python3Packages,
   fetchFromGitHub,
   bd-materials,
+  dejavu_fonts,
   lib3mf-python,
-  liberation_ttf,
   makeFontsConf,
   nanocct,
   ocp-gordon,
@@ -80,8 +80,9 @@ python3Packages.buildPythonPackage (finalAttrs: {
     ]);
 
   # Without an outline font to stand in for Arial, text falls back to a bundled
-  # single-line font whose glyphs have no faces.
-  env.FONTCONFIG_FILE = makeFontsConf {fontDirectories = [liberation_ttf];};
+  # single-line font whose glyphs have no faces. The font needs a bold face too:
+  # test_clock's script exits silently when only a regular one is found.
+  env.FONTCONFIG_FILE = makeFontsConf {fontDirectories = [dejavu_fonts];};
 
   # Deliberately no pytest-xdist: pytestCheckHook would then hand pytest a
   # --numprocesses, and several tests round-trip through a shared "test.step" in
