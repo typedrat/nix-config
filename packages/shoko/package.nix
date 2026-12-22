@@ -12,13 +12,13 @@ buildDotnetModule (finalAttrs: {
   pname = "shoko";
   # The daily dev builds, not the stable releases: the database has been
   # migrated to the 6.0 dev schema, and Shoko can't migrate back down.
-  version = "6.0.2-dev.27";
+  version = "6.0.2-dev.28";
 
   src = fetchFromGitHub {
     owner = "ShokoAnime";
     repo = "ShokoServer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F5NGdppllnWH2dmiDCRNcMoyCmXVF6uLhHKB1Cx9A1Y=";
+    hash = "sha256-ALTlcemwBLF5asSk7K1buMmD3TsOb49T11F7ZliWapw=";
   };
 
   # Shoko downloads AVDump into its working directory and runs it through
