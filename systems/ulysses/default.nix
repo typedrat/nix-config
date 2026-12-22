@@ -193,6 +193,10 @@
     "vm.mmap_min_addr" = 0;
   };
 
+  # Editors and file watchers hold one inotify watch per watched directory;
+  # the kernel default is too low for large source trees.
+  boot.kernel.sysctl."fs.inotify.max_user_watches" = 1048576;
+
   # Recovery only, not diagnosis: the SP5100 TCO timer exposes no pretimeout
   # governor, so it resets without a chance to panic first. It earns its place
   # for the hangs that trip none of the detectors above.
