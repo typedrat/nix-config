@@ -22,6 +22,12 @@ in {
         enable = true;
         clientMod = "equicord";
         krisp.enable = true;
+        # Chromium refuses VA-API on NVIDIA's driver unless told otherwise, and
+        # without hardware decoding Discord falls back to OpenH264, which
+        # garbles some senders' H.264 screen shares and camera streams.
+        commandLineArgs = lib.lists.optionals osConfig.rat.hardware.nvidia.enable [
+          "--enable-features=VaapiOnNvidiaGPUs,VaapiIgnoreDriverChecks"
+        ];
       };
 
       config = {
