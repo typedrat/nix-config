@@ -14,14 +14,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "gstack";
-  version = "1.113.1.0";
+  version = "1.113.3.0";
 
   # Upstream publishes no tags; VERSION at the pinned commit is the version.
   src = fetchFromGitHub {
     owner = "garrytan";
     repo = "gstack";
-    rev = "fab7520ebf22c2d5fac7dbe51363b72f4098b49c";
-    hash = "sha256-JX2pZ+YlpHN/T93HSGe2bWK4tapUrgVIRGeF6AVzh1Y=";
+    rev = "f753977312e13d3efc5e7295285bf04f3846015e";
+    hash = "sha256-kaYxEQJ72pwPxqm1Sn8CXacX+G+G2OTY35WfPQCvS1k=";
   };
 
   # bun only installs the optional native packages (sharp, onnxruntime, ngrok)
