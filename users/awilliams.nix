@@ -39,7 +39,13 @@ in {
     cli.ai.rules = {
       no-find-root = ./awilliams/ai/rules/no-find-root.md;
     };
-    cli.ai.skills.blood = "${pkgs.blood-lang}/share/skills/blood-lang/blood";
+    cli.ai.skills.blood = pkgs.callPackage "${inputs.blood-nix}/pkgs/blood-skill/nix-managed.nix" {
+      blood-skill = {
+        inherit (pkgs.blood-lang) version;
+        outPath = "${pkgs.blood-lang}/share/skills/blood-lang/blood";
+      };
+      readme = "${inputs.blood-nix}/README.md";
+    };
     cli.ai.skills.research-sources = "${pkgs.research-sources}/share/research-sources/skill";
     cli.ai.skills.worktrunk = "${pkgs.worktrunk}/share/skills/worktrunk/worktrunk";
     cli.ai.skills.wt-switch-create = "${pkgs.worktrunk}/share/skills/worktrunk/wt-switch-create";

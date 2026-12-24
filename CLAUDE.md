@@ -358,6 +358,17 @@ activation removes the symlinks an earlier run left behind.
 - Follow existing package patterns for consistency
 - All packages should have `passthru.updateScript` set
 
+### Blood
+
+`packages/blood-lang/` compiles Blood from source, using upstream's release
+binary (`bootstrap.nix`, `seed.json`) only as the seed. It is self-contained so
+that it can be copied into nixpkgs: keep flake inputs out of it.
+`nix build .#blood-lang.tests.wrapper` tests its command wrapper.
+`modules/home-manager/cli/development/blood.nix` enables the `blood-nix`
+input's Home Manager module with that package. The agent skill goes through
+`cli.ai.skills` instead of the module's `skill` option, with the input's Nix
+section added to the package's skill.
+
 ### Terraform Service Configuration
 
 - Infrastructure definitions in `terraform/` using terranix

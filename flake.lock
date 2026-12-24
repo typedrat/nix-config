@@ -208,6 +208,27 @@
         "type": "github"
       }
     },
+    "blood-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798130070,
+        "narHash": "sha256-k0QlwhEx+vZl40pX7VjEbMpTGvaopUuuegK1JFreVx0=",
+        "owner": "typedrat",
+        "repo": "blood-nix",
+        "rev": "71fd4a4e6ed670eb02fe0c1eace8599c1dea1d54",
+        "type": "github"
+      },
+      "original": {
+        "owner": "typedrat",
+        "ref": "typedrat/zed-editor-support",
+        "repo": "blood-nix",
+        "type": "github"
+      }
+    },
     "blueprint": {
       "inputs": {
         "nixpkgs": [
@@ -3605,6 +3626,7 @@
         "apple-fonts": "apple-fonts",
         "authentik-nix": "authentik-nix",
         "bentu404-cursors": "bentu404-cursors",
+        "blood-nix": "blood-nix",
         "catppuccin": "catppuccin",
         "catppuccin-element": "catppuccin-element",
         "catppuccin-imhex": "catppuccin-imhex",

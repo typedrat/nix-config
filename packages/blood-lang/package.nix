@@ -4,7 +4,7 @@
   fetchFromGitHub,
   llvmPackages,
   installAgentSkills,
-  makeBinaryWrapper,
+  runtimeShell,
   gitMinimal,
   versionCheckHook,
   apple-sdk_15,
@@ -25,11 +25,43 @@
 
   darwinBintools = runtimeClang.bintools.bintools;
 
-  runtimeInputs = [
-    llvmPackages.lld
-    llvmPackages.llvm
-    gitMinimal
-  ];
+  # Blood lets the C sources of external packages include only their own files
+  # and the headers beside the compiler, so libc's headers are copied there.
+  cc = runtimeClang.override (previous: {
+    extraBuildCommands =
+      previous.extraBuildCommands
+      + ''
+        mkdir $out/lib
+        ln -s ${lib.getLib runtimeClang.cc}/lib/clang $out/lib/clang
+      ''
+      + lib.optionalString hostPlatform.isLinux ''
+        cp -rL --no-preserve=mode ${libcHeaders} $out/include
+        substituteInPlace $out/nix-support/libc-cflags --replace-fail ${libcHeaders} $out/include
+      ''
+      # Blood passes its own deployment target, which the wrapper warns about.
+      + lib.optionalString hostPlatform.isDarwin ''
+        printf ' -Wno-overriding-option' >>$out/nix-support/cc-cflags
+        sed -i '1i NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING=1' $out/nix-support/add-local-cc-cflags-before.sh
+      '';
+  });
+  libcHeaders = "${lib.getDev runtimeClang.libc}/include";
+
+  # On macOS the wrapped Clang adds flags meant for macOS programs.
+  wasmCC =
+    if hostPlatform.isDarwin
+    then runtimeClang.cc
+    else cc;
+
+  sdk = lib.optionalString hostPlatform.isDarwin apple-sdk_15.sdkroot;
+
+  fallbackPath = lib.makeBinPath (
+    [
+      gitMinimal
+      llvmPackages.lld
+      llvmPackages.llvm
+    ]
+    ++ lib.optionals hostPlatform.isLinux [cc]
+  );
 
   stripExecutable = path:
     if hostPlatform.isDarwin
@@ -41,13 +73,13 @@
 in
   llvmPackages.stdenv.mkDerivation (finalAttrs: {
     pname = "blood-lang";
-    version = "0.0.21";
+    version = "0.0.22";
 
     src = fetchFromGitHub {
       owner = "anomalyco";
       repo = "blood";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-nAwCPF72hfZpBt4WI1nAnGF8cLv1bdAKvuy/AJFdlBw=";
+      hash = "sha256-cKTClYp7lGg7g7yUDybvZFtJP488VRgGp9hx7z3NXhI=";
     };
 
     strictDeps = true;
@@ -58,7 +90,6 @@ in
         finalAttrs.passthru.bootstrap
         llvmPackages.llvm
         installAgentSkills
-        makeBinaryWrapper
       ]
       ++ lib.optionals hostPlatform.isLinux [llvmPackages.lld]
       ++ lib.optionals hostPlatform.isDarwin [darwin.sigtool];
@@ -154,10 +185,18 @@ in
       installSkill dist/share/blood
       install -Dm644 LICENSE THIRD-PARTY-NOTICES.md UNICODE-LICENSE.txt -t $out/share/licenses/blood-lang
 
+      mkdir -p $out/bin
       for program in blood blood-dev; do
-        makeWrapper $out/libexec/blood/$program $out/bin/$program \
-          --set-default BLOOD_CC ${lib.getExe runtimeClang} \
-          --suffix PATH : ${lib.makeBinPath runtimeInputs}
+        substitute ${./wrapper.sh} $out/bin/$program \
+          --replace-fail '@shell@' ${runtimeShell} \
+          --replace-fail '@program@' $program \
+          --replace-fail '@cc@' ${lib.getExe' cc "clang"} \
+          --replace-fail '@wasmCC@' ${lib.getExe' wasmCC "clang"} \
+          --replace-fail '@sdk@' '${sdk}' \
+          --replace-fail '@fallbackPath@' '${fallbackPath}' \
+          --replace-fail '@git@' ${lib.getExe gitMinimal} \
+          --replace-fail '@libexec@' $out/libexec/blood
+        chmod 0555 $out/bin/$program
       done
 
       runHook postInstall
@@ -184,6 +223,8 @@ in
 
     passthru = {
       bootstrap = callPackage ./bootstrap.nix {};
+      inherit cc sdk wasmCC;
+      tests.wrapper = callPackage ./tests.nix {blood-lang = finalAttrs.finalPackage;};
       updateScript = ./update.sh;
     };
 

@@ -341,6 +341,15 @@
       inputs.determinate.follows = "determinate";
     };
 
+    # Home Manager module, editor support and project builder for Blood; the
+    # compiler itself is packages/blood-lang.
+    # TODO(grisetio/blood-nix#10): return to grisetio/blood-nix once its Zed
+    # support is merged.
+    blood-nix = {
+      url = "github:typedrat/blood-nix?ref=typedrat/zed-editor-support";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Personal wallpaper collection (private repo). Consumed as raw files so the
     # images live in the store rather than being copied into ~/Pictures by hand.
     wallpapers = {

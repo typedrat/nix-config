@@ -14,6 +14,7 @@
   inherit (impermanenceCfg) persistDir;
 in {
   imports = [
+    ./blood.nix
     ./claude-code.nix
     ./cloud.nix
     ./git-spice.nix

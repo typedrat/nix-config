@@ -157,7 +157,6 @@ in {
       }
       {
         ${cacheRoot}.directories = [
-          ".cache/blood"
           ".cache/ms-playwright"
           ".cache/cargo"
           ".cache/turbo"
@@ -214,9 +213,6 @@ in {
 
       # Lean theorem prover
       elan
-
-      # Blood
-      blood-lang
     ];
   };
 }
