@@ -1,0 +1,208 @@
+{
+  lib,
+  callPackage,
+  fetchFromGitHub,
+  llvmPackages,
+  installAgentSkills,
+  makeBinaryWrapper,
+  gitMinimal,
+  versionCheckHook,
+  apple-sdk_15,
+  cctools,
+  darwin,
+}: let
+  inherit (llvmPackages.stdenv) hostPlatform;
+
+  # Blood targets macOS 15 by default, which is newer than the default SDK.
+  runtimeClang =
+    if hostPlatform.isDarwin
+    then
+      llvmPackages.clang.override {
+        apple-sdk = apple-sdk_15;
+        bintools = llvmPackages.clang.bintools.override {apple-sdk = apple-sdk_15;};
+      }
+    else llvmPackages.clang;
+
+  darwinBintools = runtimeClang.bintools.bintools;
+
+  runtimeInputs = [
+    llvmPackages.lld
+    llvmPackages.llvm
+    gitMinimal
+  ];
+
+  stripExecutable = path:
+    if hostPlatform.isDarwin
+    then ''
+      $STRIP -x ${path}
+      codesign --force --sign - ${path}
+    ''
+    else "$STRIP --strip-all ${path}";
+in
+  llvmPackages.stdenv.mkDerivation (finalAttrs: {
+    pname = "blood-lang";
+    version = "0.0.21";
+
+    src = fetchFromGitHub {
+      owner = "anomalyco";
+      repo = "blood";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-nAwCPF72hfZpBt4WI1nAnGF8cLv1bdAKvuy/AJFdlBw=";
+    };
+
+    strictDeps = true;
+    __structuredAttrs = true;
+
+    nativeBuildInputs =
+      [
+        finalAttrs.passthru.bootstrap
+        llvmPackages.llvm
+        installAgentSkills
+        makeBinaryWrapper
+      ]
+      ++ lib.optionals hostPlatform.isLinux [llvmPackages.lld]
+      ++ lib.optionals hostPlatform.isDarwin [darwin.sigtool];
+
+    env = {
+      BLOOD_CALLS = "off";
+      # Blood prefers a versioned clang on PATH, which would be the unwrapped
+      # compiler that cannot find libc.
+      BLOOD_CC = lib.getExe llvmPackages.clang;
+      # The same baselines as upstream's own release builds.
+      BLOOD_CPU =
+        if hostPlatform.isDarwin
+        then "apple-m1"
+        else if hostPlatform.isx86_64
+        then "x86-64-v3"
+        else "generic";
+      BLOOD_TOOLCHAIN = "local";
+    };
+
+    # Blood ignores BLOOD_CC and PATH for these tools and runs the Xcode ones
+    # (anomalyco/blood#1518). Hot-reload dylibs keep /usr/bin/clang, because
+    # only Apple's current linker accepts their thread-local relocations.
+    postPatch = lib.optionalString hostPlatform.isDarwin ''
+      substituteInPlace compiler/emit/std_archive/build.blood \
+        --replace-fail 'blood.drive_core.apple_xcrun_find("libtool", "/usr/bin/libtool")' \
+          '"${lib.getExe' cctools.libtool "libtool"}"'
+      substituteInPlace compiler/drive_core/toolchain/link_apple.blood \
+        --replace-fail 'apple_xcrun_find("libtool", "/usr/bin/libtool")' \
+          '"${lib.getExe' cctools.libtool "libtool"}"' \
+        --replace-fail 'apple_xcrun_find("ld", "/usr/bin/ld")' \
+          '"${lib.getExe' darwinBintools "ld"}"' \
+        --replace-fail 'find_host_tool("dsymutil", ToolKind.Plain)' \
+          'Option<str>.Some("${lib.getExe' darwinBintools "dsymutil"}")'
+      substituteInPlace compiler/drive_core/toolchain/link_toolchain.blood \
+        --replace-fail 'if link_is_shared(kind) && target.obj_format() is compiler.ObjFormat.MachO {' \
+          'if kind is LinkKind.Dylib && target.obj_format() is compiler.ObjFormat.MachO {'
+    '';
+
+    dontConfigure = true;
+
+    # std-store is keyed to the bytes of the blood executable, so nothing may
+    # modify the executable once the store has been built.
+    dontStrip = true;
+    dontPatchELF = true;
+
+    # The skill in the source tree lacks the generated API signatures, so only
+    # the staged copy is installed.
+    dontInstallAgentSkills = true;
+
+    buildPhase = ''
+      runHook preBuild
+
+      export HOME=$TMPDIR/home BLOOD_JOBS=$NIX_BUILD_CORES
+      mkdir -p $HOME dist
+
+      sh tools/stage-bootstrap-ws.sh $TMPDIR/compiler .
+      (
+        cd $TMPDIR/compiler
+        BLOOD_LTO=thin BLOOD_STD_STORE=0 blood --db $TMPDIR/compiler-db build blood.drive.main -o $NIX_BUILD_TOP/blood
+      )
+      install -Dm755 $NIX_BUILD_TOP/blood dist/blood
+      ${stripExecutable "dist/blood"}
+      # The stdenv's deployment target is older than the one Blood builds for by
+      # default, and std-store has to match the latter.
+      env -u MACOSX_DEPLOYMENT_TARGET dist/blood build --std-store $PWD/dist/std-store
+
+      mkdir -p $TMPDIR/developer/{apps,pkg}
+      cp -r std $TMPDIR/developer/
+      cp -r pkg/{binfmt,tar} $TMPDIR/developer/pkg/
+      cp -r apps/bdev $TMPDIR/developer/apps/
+      echo 'Workspace { members: ["std", "pkg/binfmt", "pkg/tar", "apps/bdev"] }' \
+        > $TMPDIR/developer/workspace.blood
+      (
+        cd $TMPDIR/developer
+        BLOOD_STD_STORE=0 $OLDPWD/dist/blood --db $TMPDIR/developer-db build bdev.main -o $NIX_BUILD_TOP/blood-dev
+      )
+      install -Dm755 $NIX_BUILD_TOP/blood-dev dist/blood-dev
+      ${stripExecutable "dist/blood-dev"}
+
+      bash tools/stage-compiler-share.sh --stage --root $PWD --version ${finalAttrs.version} \
+        --bdev $PWD/dist/blood-dev --share-out $PWD/dist/share --readme-out $PWD/dist/README.md --epoch 0
+
+      runHook postBuild
+    '';
+
+    # blood finds std-store beside its own executable.
+    installPhase = ''
+      runHook preInstall
+
+      mkdir -p $out/libexec/blood
+      cp -r dist/{blood,blood-dev,std-store} $out/libexec/blood/
+      mv dist/share/skill dist/share/blood
+      installSkill dist/share/blood
+      install -Dm644 LICENSE THIRD-PARTY-NOTICES.md UNICODE-LICENSE.txt -t $out/share/licenses/blood-lang
+
+      for program in blood blood-dev; do
+        makeWrapper $out/libexec/blood/$program $out/bin/$program \
+          --set-default BLOOD_CC ${lib.getExe runtimeClang} \
+          --suffix PATH : ${lib.makeBinPath runtimeInputs}
+      done
+
+      runHook postInstall
+    '';
+
+    doInstallCheck = true;
+    nativeInstallCheckInputs = [versionCheckHook];
+
+    installCheckPhase = ''
+      runHook preInstallCheck
+
+      sh tools/check-packaged-std.sh $out/bin/blood
+
+      (
+        cd $TMPDIR
+        env -i HOME=$HOME PATH=${lib.makeBinPath [gitMinimal]} TMPDIR=$TMPDIR $out/bin/blood new hello
+        cd hello
+        env -i HOME=$HOME PATH=/no-such-path TMPDIR=$TMPDIR $out/bin/blood test
+        env -i HOME=$HOME PATH=/no-such-path TMPDIR=$TMPDIR $out/bin/blood run
+      )
+
+      runHook postInstallCheck
+    '';
+
+    passthru = {
+      bootstrap = callPackage ./bootstrap.nix {};
+      updateScript = ./update.sh;
+    };
+
+    meta = {
+      description = "Systems programming language with incremental checking and compile-time ownership";
+      longDescription = ''
+        Blood is a pre-alpha systems programming language that compiles to
+        native code and WebAssembly. On x86-64 it needs an Intel Haswell or AMD
+        Zen CPU or newer (x86-64-v3). On macOS, the programs it builds target
+        macOS 15 unless MACOSX_DEPLOYMENT_TARGET is set.
+      '';
+      homepage = "https://blood-lang.org";
+      changelog = "https://github.com/anomalyco/blood/releases/tag/v${finalAttrs.version}";
+      license = with lib.licenses; [
+        mit
+        unicode-30
+      ];
+      maintainers = with lib.maintainers; [typedrat];
+      mainProgram = "blood";
+      inherit (finalAttrs.passthru.bootstrap.meta) platforms;
+    };
+  })
