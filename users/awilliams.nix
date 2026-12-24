@@ -7,6 +7,8 @@
 }: let
   hostname = config.networking.hostName;
 in {
+  home-manager.users.awilliams.imports = [./awilliams/synapdeck.nix];
+
   rat.users.awilliams = {
     uid = 1000;
     isNormalUser = true;
