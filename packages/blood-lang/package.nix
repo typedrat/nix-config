@@ -1,6 +1,8 @@
 {
   lib,
   callPackage,
+  symlinkJoin,
+  wrapBintoolsWith,
   fetchFromGitHub,
   llvmPackages,
   installAgentSkills,
@@ -37,6 +39,7 @@
       + lib.optionalString hostPlatform.isLinux ''
         cp -rL --no-preserve=mode ${libcHeaders} $out/include
         substituteInPlace $out/nix-support/libc-cflags --replace-fail ${libcHeaders} $out/include
+        printf %s ${lib.escapeShellArg dropFortifyWithoutOptimization} >>$out/nix-support/add-local-cc-cflags-before.sh
       ''
       # Blood passes its own deployment target, which the wrapper warns about.
       + lib.optionalString hostPlatform.isDarwin ''
@@ -45,6 +48,36 @@
       '';
   });
   libcHeaders = "${lib.getDev runtimeClang.libc}/include";
+
+  # _FORTIFY_SOURCE warns in unoptimized builds, which fails C sources compiled
+  # with -Werror.
+  dropFortifyWithoutOptimization = ''
+    optimization=
+    for param in "''${params[@]}"; do
+      case "$param" in
+        -O*) optimization="$param" ;;
+      esac
+    done
+    if [[ "$optimization" == -O0 ]]; then
+      extraAfter+=(-U_FORTIFY_SOURCE)
+    fi
+  '';
+
+  # The wrapped ld.lld records a runtime search path for each Nix library it
+  # links, so that programs find them outside a Nix build.
+  lld = symlinkJoin {
+    name = "blood-lld-${llvmPackages.lld.version}";
+    paths = [llvmPackages.lld];
+    postBuild = lib.optionalString hostPlatform.isLinux ''
+      ln -sf ${wrapBintoolsWith {bintools = llvmPackages.lld;}}/bin/ld.lld $out/bin/ld.lld
+    '';
+    meta = {
+      inherit (llvmPackages.lld.meta) license platforms;
+      # Yields to an LLD that the user installs in the same profile.
+      priority = (llvmPackages.lld.meta.priority or lib.meta.defaultPriority) + 1;
+      description = "LLD that records a runtime search path for each Nix library it links";
+    };
+  };
 
   # On macOS the wrapped Clang adds flags meant for macOS programs.
   wasmCC =
@@ -57,7 +90,7 @@
   fallbackPath = lib.makeBinPath (
     [
       gitMinimal
-      llvmPackages.lld
+      lld
       llvmPackages.llvm
     ]
     ++ lib.optionals hostPlatform.isLinux [cc]
@@ -73,13 +106,13 @@
 in
   llvmPackages.stdenv.mkDerivation (finalAttrs: {
     pname = "blood-lang";
-    version = "0.0.22";
+    version = "0.0.23";
 
     src = fetchFromGitHub {
       owner = "anomalyco";
       repo = "blood";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-cKTClYp7lGg7g7yUDybvZFtJP488VRgGp9hx7z3NXhI=";
+      hash = "sha256-C40fsI6Ntp9S4sW0sI/bCtBG4T1dXuRvnLr0YodxAQE=";
     };
 
     strictDeps = true;
@@ -223,7 +256,7 @@ in
 
     passthru = {
       bootstrap = callPackage ./bootstrap.nix {};
-      inherit cc sdk wasmCC;
+      inherit cc lld sdk wasmCC;
       tests.wrapper = callPackage ./tests.nix {blood-lang = finalAttrs.finalPackage;};
       updateScript = ./update.sh;
     };

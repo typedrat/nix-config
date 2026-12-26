@@ -92,6 +92,8 @@ in
       # External packages may include only headers beside the compiler.
       test -e ${cc}/include/stdio.h
       test -e ${cc}/include/linux/version.h
+      printf '#include <stdio.h>\nint main(void) { return puts("") < 0; }\n' >$TMPDIR/warnings.c
+      succeeds ${cc}/bin/clang -O0 -Werror $TMPDIR/warnings.c -o $TMPDIR/warnings
       env -i ANDROID_HOME=$TMPDIR/no-sdk HOME=$HOME ${blood-lang}/bin/blood build --target android-arm64 -o $TMPDIR/android \
         >$TMPDIR/log 2>&1 && exit 1
       grep -Fq "no complete Android NDK found" $TMPDIR/log
