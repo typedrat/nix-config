@@ -31,36 +31,6 @@
     #region nixpkgs patches
     # Add patches by creating inputs prefixed with "nixpkgs-patch-"
 
-    # claude-code: 2.1.347 -> 2.1.351 (NixOS/nixpkgs#603529)
-    nixpkgs-patch-603529 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/603529.diff?full_index=1";
-      flake = false;
-    };
-
-    # claude-code: 2.1.351 -> 2.1.352 (NixOS/nixpkgs#604080)
-    nixpkgs-patch-604080 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/604080.diff?full_index=1";
-      flake = false;
-    };
-
-    # claude-code: 2.1.352 -> 2.1.353 (NixOS/nixpkgs#605051)
-    nixpkgs-patch-605051 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/605051.diff?full_index=1";
-      flake = false;
-    };
-
-    # claude-code: 2.1.353 -> 2.1.354 (NixOS/nixpkgs#605669)
-    nixpkgs-patch-605669 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/605669.diff?full_index=1";
-      flake = false;
-    };
-
-    # claude-code: 2.1.354 -> 2.1.355 (NixOS/nixpkgs#605939)
-    nixpkgs-patch-605939 = {
-      url = "https://github.com/NixOS/nixpkgs/pull/605939.diff?full_index=1";
-      flake = false;
-    };
-
     #endregion
 
     #region home-manager patches
@@ -343,10 +313,8 @@
 
     # Home Manager module, editor support and project builder for Blood; the
     # compiler itself is packages/blood-lang.
-    # TODO(grisetio/blood-nix#10): return to grisetio/blood-nix once its Zed
-    # support is merged.
     blood-nix = {
-      url = "github:typedrat/blood-nix?ref=typedrat/zed-editor-support";
+      url = "https://flakehub.com/f/grisetio/blood-nix/*";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
