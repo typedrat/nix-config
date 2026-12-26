@@ -38,6 +38,17 @@ if [[ "$new_rev" != "$old_rev" ]]; then
   }" "$pkg_file"
 fi
 
+# --- the Claude Code release that this tweakcc-fixed supports ---
+manifest="$script_dir/../claude-code-patched/manifest.zst.json"
+old_claude_code=$(jq -r .version "$manifest")
+new_claude_code=$(curl -fsSL \
+  "https://raw.githubusercontent.com/skrabe/tweakcc-fixed/v$new_version/package.json" |
+  jq -er .supportedClaudeCode)
+if [[ "$new_claude_code" != "$old_claude_code" ]]; then
+  curl -fsSL --output "$manifest" \
+    "https://downloads.claude.ai/claude-code-releases/$new_claude_code/manifest.zst.json"
+fi
+
 # --- report ---
 changes=()
 if [[ "$new_version" != "$old_version" ]]; then
@@ -45,6 +56,10 @@ if [[ "$new_version" != "$old_version" ]]; then
 fi
 if [[ "$new_rev" != "$old_rev" ]]; then
   changes+=("prompt-overrides: ${old_rev:0:7} -> ${new_rev:0:7}")
+fi
+
+if [[ "$new_claude_code" != "$old_claude_code" ]]; then
+  changes+=("claude-code-patched: $old_claude_code -> $new_claude_code")
 fi
 
 if [[ ${#changes[@]} -eq 0 ]]; then

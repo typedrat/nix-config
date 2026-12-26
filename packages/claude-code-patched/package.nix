@@ -10,6 +10,12 @@
   # Pinned in tweakcc-fixed's passthru so its update script bumps the
   # overrides and the patcher together.
   inherit (tweakcc-fixed) promptOverrides;
+
+  # The Claude Code release that tweakcc-fixed supports, which is often older
+  # than the one in nixpkgs. tweakcc-fixed's update script bumps the manifest.
+  supportedClaudeCode = claude-code.override {
+    manifest = lib.importJSON ./manifest.zst.json;
+  };
 in
   # Override claude-code itself rather than wrapping its output, so the
   # binary is patched in place. We hook `preFixup` to run tweakcc-fixed
@@ -18,7 +24,7 @@ in
   # can't parse the autoPatchelf'd ELF because the added LOAD segment
   # for the longer Nix-store interpreter path confuses its program-
   # header walk and segfaults during native-binary extraction.
-  claude-code.overrideAttrs (prev: {
+  supportedClaudeCode.overrideAttrs (prev: {
     pname = "claude-code-patched";
 
     nativeBuildInputs = prev.nativeBuildInputs ++ [tweakcc-fixed jq];
@@ -104,13 +110,12 @@ in
 
     # Drop the inherited updateScript: it resolves claude-code's definition to
     # a path inside patched nixpkgs, which isn't part of this flake, so
-    # nix-update can't rewrite it. Bumping this package means bumping the
-    # nixpkgs patch by hand; tweakcc-fixed's update script handles the
-    # patcher and prompt overrides.
+    # nix-update can't rewrite it. tweakcc-fixed's update script handles the
+    # manifest, the patcher and the prompt overrides.
     passthru =
       builtins.removeAttrs (prev.passthru or {}) ["updateScript"]
       // {
-        unpatched = claude-code;
+        unpatched = supportedClaudeCode;
         promptOverridesSrc = promptOverrides;
       };
 
