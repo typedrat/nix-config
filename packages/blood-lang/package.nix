@@ -73,13 +73,13 @@
 in
   llvmPackages.stdenv.mkDerivation (finalAttrs: {
     pname = "blood-lang";
-    version = "0.0.22";
+    version = "0.0.23";
 
     src = fetchFromGitHub {
       owner = "anomalyco";
       repo = "blood";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-cKTClYp7lGg7g7yUDybvZFtJP488VRgGp9hx7z3NXhI=";
+      hash = "sha256-C40fsI6Ntp9S4sW0sI/bCtBG4T1dXuRvnLr0YodxAQE=";
     };
 
     strictDeps = true;
