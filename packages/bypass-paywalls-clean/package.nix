@@ -5,10 +5,10 @@
 }:
 (inputs.firefox-addons.lib.${stdenv.hostPlatform.system}.buildFirefoxXpiAddon {
   pname = "bypass-paywalls-clean";
-  version = "4.5.2.1";
+  version = "4.5.2.3";
   addonId = "magnolia@12.34";
-  url = "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.2.1.xpi";
-  sha256 = "sha256-kYTiMUcULAKTjKQaoRD0it0tEu9mpzZ2kUo1u7cn0JU=";
+  url = "https://gitflic.ru/project/magnolia1234/bpc_uploads/blob/raw?file=bypass_paywalls_clean-4.5.2.3.xpi";
+  sha256 = "sha256-K1ZlWt5HkW5uWpb3ooJJ6GHRfqXIaxyzDMxt/QtIXoA=";
 
   meta = {
     homepage = "https://twitter.com/Magnolia1234B";
