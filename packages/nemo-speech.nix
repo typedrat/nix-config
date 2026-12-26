@@ -56,7 +56,7 @@ in
   "nemo-speech: ggml is built with a single GPU backend; pick cudaSupport or vulkanSupport";
     effectiveStdenv.mkDerivation (finalAttrs: {
       pname = "nemo-speech";
-      version = "0.3.1";
+      version = "0.4.0";
 
       src = fetchFromGitHub {
         owner = "NVIDIA";
@@ -66,7 +66,7 @@ in
         # vendored per component. The Mandarin G2P data live in Git LFS.
         fetchSubmodules = true;
         fetchLFS = true;
-        hash = "sha256-1/KabQyUhi93GcPA0T2Mk4d6SUaUelF/0NDAPWLevb0=";
+        hash = "sha256-3wHgeX8kSlLdGFRj9iWsNq8pJJqI3Tjq2iFKtf82rkI=";
       };
 
       strictDeps = true;
