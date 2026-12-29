@@ -11,13 +11,13 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "shoko-webui";
   # The dev line, which is what the server's dev channel pairs with.
-  version = "2.6.2-dev.31";
+  version = "2.6.2-dev.33";
 
   src = fetchFromGitHub {
     owner = "ShokoAnime";
     repo = "Shoko-WebUI";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m/8Ya4uEfbb7OFBsrBVZodDd+f1pLfNG6vkg4hXD/ZY=";
+    hash = "sha256-K3kotipCSy8SfU56q96V0FDevIpPfRyDxMxtFKt/ews=";
   };
 
   postPatch = ''
