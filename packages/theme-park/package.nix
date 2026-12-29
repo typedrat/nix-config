@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation rec {
   pname = "theme-park";
-  version = "1.24.0";
+  version = "1.24.1";
 
   src = fetchFromGitHub {
     owner = "themepark-dev";
     repo = "theme.park";
     tag = version;
-    sha256 = "sha256-nF4zAWicvFgmzYvf6pZz5RxeJtl9mJO6TP87SCqytFY=";
+    sha256 = "sha256-QHTSQilbWmbHIHeFS64I9ve1R1AfJMQYDlnxnTEPGIY=";
   };
 
   patches = [./remove-chdir.patch];
