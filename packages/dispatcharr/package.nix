@@ -10,13 +10,13 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "dispatcharr";
-  version = "0.35.0";
+  version = "0.35.1";
 
   src = fetchFromGitHub {
     owner = "Dispatcharr";
     repo = "Dispatcharr";
     tag = "v${version}";
-    hash = "sha256-tK60dBfoU0KPEHClxlngPtaTOQHNB5vCQcw8a5+nJx4=";
+    hash = "sha256-1abRp2w9qGV0GTZHvgxe0d9GNhBjZYWi4ams3hDaNh4=";
   };
 
   frontend = buildNpmPackage {
