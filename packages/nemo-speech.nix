@@ -97,6 +97,8 @@ in
           [
             cccl
             cuda_cudart
+            # nvml.h; the library itself is loaded from the driver at run time.
+            cuda_nvml_dev
             libcublas
           ]
           # bench_asr_batching brackets its timed region with cudaProfilerStart.
