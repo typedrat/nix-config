@@ -208,13 +208,15 @@ in {
 
     catppuccin.opencode.enable = false;
 
-    # OpenCode gets every server. Claude Code reaches Linear through
-    # claude.ai's connector, so it takes everything else.
+    # Claude Code reaches Linear through claude.ai's connector.
+    rat.claude-code.excludedMcpServers = ["linear-server"];
+
+    # OpenCode gets every server.
     programs.mcp = {
       enable = true;
       servers = mcpServers;
     };
-    programs.claude-code.mcpServers = removeAttrs mcpServers ["linear-server"];
+    programs.claude-code.mcpServers = removeAttrs mcpServers config.rat.claude-code.excludedMcpServers;
 
     xdg.configFile =
       lib.mapAttrs' (name: rule:

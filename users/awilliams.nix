@@ -7,7 +7,10 @@
 }: let
   hostname = config.networking.hostName;
 in {
-  home-manager.users.awilliams.imports = [./awilliams/synapdeck.nix];
+  home-manager.users.awilliams.imports = [
+    ./awilliams/claude/web-tools.nix
+    ./awilliams/synapdeck.nix
+  ];
 
   rat.users.awilliams = {
     uid = 1000;
@@ -57,6 +60,7 @@ in {
       }
     ];
     cli.ai.claude-code = {
+      context = ./awilliams/claude/web-tools.md;
       # Renders for Claude's Artifact tool, which OpenCode doesn't have.
       skills.doc-artifact = ./awilliams/claude/skills/doc-artifact;
       settings = {

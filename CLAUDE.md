@@ -325,6 +325,14 @@ make lasting changes in the user's Nix config. Permission approvals are
 unaffected; Claude Code saves them to each project's
 `.claude/settings.local.json`.
 
+For `awilliams`, `users/awilliams/claude/web-tools.nix` denies Claude Code's
+WebSearch and WebFetch. Parallel (a claude.ai connector, added on the account
+rather than in Nix), Exa's plugin, `fetch-doc`, `agent-browser` and a `browser`
+subagent take their place. The subagent starts its own `chrome-devtools` MCP
+server with a separate Chrome profile;
+`rat.claude-code.excludedMcpServers` keeps a shared server out of Claude Code's
+ordinary sessions.
+
 OpenCode (2.x) gets them through `modules/home-manager/cli/ai.nix`: context
 becomes `~/.config/opencode/AGENTS.md`, rules go to
 `~/.config/opencode/rules/` and are listed in `instructions`. The module

@@ -58,6 +58,15 @@ in {
     '';
   };
 
+  options.rat.claude-code.excludedMcpServers = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    default = [];
+    description = ''
+      Names of shared MCP servers that Claude Code does not load in every
+      session. Other coding agents still get them.
+    '';
+  };
+
   config = modules.mkIf (cliCfg.enable && cliCfg.development.enable) {
     # claude.ai's skill sync writes here.
     rat.claude-code.appOwned = ["skills/synced"];
