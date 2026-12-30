@@ -114,6 +114,59 @@
             ];
         })
 
+        # The yargs that zwave-js-server builds with fails to load on Node.js 26.
+        (final: prev: {
+          zwave-js-server = prev.zwave-js-server.override {
+            buildNpmPackage = prev.buildNpmPackage.override {nodejs = final.nodejs_24;};
+          };
+        })
+
+        (_final: prev: {
+          pythonPackagesExtensions =
+            prev.pythonPackagesExtensions
+            ++ [
+              (_python-final: python-prev: {
+                # The expected record lacks the `issuer` field that the installed
+                # MCP SDK adds to registered clients.
+                fastmcp = python-prev.fastmcp.overridePythonAttrs (oldAttrs: {
+                  disabledTests = (oldAttrs.disabledTests or []) ++ ["test_storage_data_structure"];
+                });
+
+                # pytest 9.2 restores a patched attribute from the instance's
+                # `__dict__` and deletes it when it is missing there. This test
+                # proxy keeps its attributes in other modules, so expose those.
+                # Mocks have the same problem, which the conftest addition handles.
+                ha-mcp = python-prev.ha-mcp.overridePythonAttrs (oldAttrs: {
+                  postPatch =
+                    (oldAttrs.postPatch or "")
+                    + ''
+                      substituteInPlace tests/src/unit/_component_ws_api.py \
+                        --replace-fail \
+                          'class _CommandSurface:' \
+                          'class _CommandSurface:
+                          @property
+                          def __dict__(self) -> dict[str, Any]:
+                              names = dict(vars(const))
+                              for module in reversed(list(_command_modules())):
+                                  names.update(vars(module))
+                              return names
+                      '
+
+                      cat ${./ha-mcp-conftest.py} >> tests/src/unit/conftest.py
+                    '';
+
+                  # Python's recursion limit for JSON follows the stack size. The
+                  # tests assume the usual 8 MiB, which the build sandbox exceeds.
+                  preCheck =
+                    (oldAttrs.preCheck or "")
+                    + ''
+                      ulimit -S -s 8192
+                    '';
+                });
+              })
+            ];
+        })
+
         # nodejs 20 (bundled by github-runner for the Actions Node 20 runtime)
         # fails its check phase on this host: test-fs-readdir-ucs2 creates a file
         # with an invalid UCS-2 byte sequence as its name, but iserlohn's ZFS

@@ -45,6 +45,10 @@ python3Packages.buildPythonPackage (finalAttrs: {
     websockets
   ];
 
+  # pytest-asyncio warns when this is unset, and upstream turns that deprecation
+  # warning into an error.
+  pytestFlags = ["--override-ini=asyncio_default_fixture_loop_scope=function"];
+
   pythonImportsCheck = [
     "comfy_sdk"
     "comfy_low"

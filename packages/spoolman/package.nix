@@ -9,15 +9,34 @@
   common = callPackage ./common.nix {};
   frontend = callPackage ./frontend.nix {};
 
-  hishel_0_1 = python3.pkgs.hishel.overrideAttrs (old: rec {
+  # sqlalchemy-cockroachdb does not support SQLAlchemy 2.1. This is the release
+  # in Spoolman's own lock file.
+  python = python3.override {
+    self = python;
+    packageOverrides = _final: prev: {
+      sqlalchemy = prev.sqlalchemy.overridePythonAttrs (old: rec {
+        version = "2.0.54";
+        src = old.src.override {
+          tag = "rel_${lib.replaceStrings ["."] ["_"] version}";
+          hash = "sha256-sAVr3h7c+S30p4SVTmz/cWCKqMlDG+H33vPHIMMlEns=";
+        };
+        # Needs mypy, which is not among the test inputs.
+        disabledTestPaths = (old.disabledTestPaths or []) ++ ["test/ext/mypy"];
+      });
+    };
+  };
+
+  hishel_0_1 = python.pkgs.hishel.overrideAttrs (old: rec {
     version = "0.1.5";
     src = old.src.override {
       tag = version;
       hash = "sha256-OyQR/ruowNk5z4ITRHcIJn1kc0xLZiofmxajf6hNR9k=";
     };
+    # Asserts on entries that expire within milliseconds, which fails under load.
+    disabledTests = (old.disabledTests or []) ++ ["test_filestorage_ttl_after_hits"];
   });
 in
-  python3.pkgs.buildPythonPackage rec {
+  python.pkgs.buildPythonPackage rec {
     pname = "spoolman";
     inherit (common) version src;
 
@@ -25,8 +44,8 @@ in
 
     nativeBuildInputs = [
       makeWrapper
-      python3.pkgs.setuptools
-      python3.pkgs.pythonRelaxDepsHook
+      python.pkgs.setuptools
+      python.pkgs.pythonRelaxDepsHook
     ];
 
     pythonRelaxDeps = [
@@ -51,7 +70,7 @@ in
       EOF
     '';
 
-    propagatedBuildInputs = with python3.pkgs; [
+    propagatedBuildInputs = with python.pkgs; [
       uvloop
       alembic
       aiomysql
@@ -80,7 +99,7 @@ in
 
     postInstall = let
       start_script = writeShellScript "start-spoolman" ''
-        ${lib.getExe python3.pkgs.uvicorn} "$@" spoolman.main:app;
+        ${lib.getExe python.pkgs.uvicorn} "$@" spoolman.main:app;
       '';
     in ''
       mkdir -p $out/runpath/client_v2/build $out/bin
@@ -89,9 +108,9 @@ in
 
       makeWrapper ${start_script} $out/bin/spoolman \
       --chdir $out/runpath \
-      --prefix PYTHONPATH : "$out/${python3.sitePackages}" \
-      --prefix PYTHONPATH : "${python3.pkgs.makePythonPath propagatedBuildInputs}" \
-      --prefix PATH : "${python3.pkgs.alembic}/bin"
+      --prefix PYTHONPATH : "$out/${python.sitePackages}" \
+      --prefix PYTHONPATH : "${python.pkgs.makePythonPath propagatedBuildInputs}" \
+      --prefix PATH : "${python.pkgs.alembic}/bin"
     '';
 
     passthru.frontend = frontend;

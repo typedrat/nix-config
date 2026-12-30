@@ -5,7 +5,7 @@
   nix-update-script,
 }:
 python3.pkgs.buildPythonApplication rec {
-  pname = "vast-cli";
+  pname = "vastai";
   version = "1.15.1";
   pyproject = true;
 

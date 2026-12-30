@@ -31,6 +31,20 @@
     #region nixpkgs patches
     # Add patches by creating inputs prefixed with "nixpkgs-patch-"
 
+    # or-tools: build pybind11-protobuf against the pinned protobuf, fixing
+    # segfaults in the Python bindings (NixOS/nixpkgs#607341)
+    nixpkgs-patch-607341 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/607341.diff?full_index=1";
+      flake = false;
+    };
+
+    # waytrogen: find shell completions in Cargo's release directory
+    # (NixOS/nixpkgs#608410)
+    nixpkgs-patch-608410 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/608410.diff?full_index=1";
+      flake = false;
+    };
+
     #endregion
 
     #region home-manager patches

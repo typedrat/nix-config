@@ -53,6 +53,10 @@
 
       env.SETUPTOOLS_SCM_PRETEND_VERSION = release;
 
+      # The wrapper is named after its command, not after the distribution, and
+      # its version carries the snapshot date.
+      dontCheckPythonMetadata = true;
+
       meta = {
         description = "Python CLI wrapper for ReVa (Ghidra MCP server)";
         homepage = "https://github.com/cyberkaida/reverse-engineering-assistant";
