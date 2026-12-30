@@ -246,12 +246,6 @@
       inputs.bun2nix.inputs.systems.follows = "systems-linux";
     };
 
-    hunk = {
-      url = "github:modem-dev/hunk";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.bun2nix.inputs.systems.follows = "systems-linux";
-    };
-
     jellarr = {
       url = "github:typedrat/jellarr";
       inputs.nixpkgs.follows = "nixpkgs";
