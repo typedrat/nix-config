@@ -483,11 +483,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798506747,
-        "narHash": "sha256-gRM751FuyMX9Jz8jPS5jmfxHnAaqj1IkvzY8ghSV2iY=",
+        "lastModified": 1798592873,
+        "narHash": "sha256-Cc6IxdlZgiURUobW3Dbl5phHq2XClz5BynvlNY3TXAw=",
         "owner": "aaddrick",
         "repo": "claude-desktop-debian",
-        "rev": "c29b4b71a802ba7c72996cc982b8f106d37ed395",
+        "rev": "699b659af75b628d00fd26604f997c757f384d79",
         "type": "github"
       },
       "original": {
@@ -1768,11 +1768,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1798571446,
-        "narHash": "sha256-WjXDUTn9AWWV60XvAM6+UPIxNv/TbCi0Lfi4xEqJzmU=",
+        "lastModified": 1798589431,
+        "narHash": "sha256-JLoH60hU9bjegREaFAsTSgbQoul0QuN018/eQr8ijsI=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "d828fa878f6932fdda833e4d9a0deea4d98cbca5",
+        "rev": "5e2143268398081cdd8f58f135f171b109afad65",
         "type": "github"
       },
       "original": {
@@ -2362,11 +2362,11 @@
         "systems": "systems_6"
       },
       "locked": {
-        "lastModified": 1798580042,
-        "narHash": "sha256-rhwb+1Pg66e9mwq5Tif8jg+AFfj3B5CHPNWGaPVdeUw=",
+        "lastModified": 1798591932,
+        "narHash": "sha256-inRW780cLXf/HKJIc36nohC/+FEbwHvyKMM4xelxG3k=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "cbd339b987dfe005cc385a7d38a4d002b4a95433",
+        "rev": "db0755f1ded9795ba4164ece803a1e8b6e42cc6d",
         "type": "github"
       },
       "original": {
@@ -3885,12 +3885,12 @@
         "terranix": "terranix"
       },
       "locked": {
-        "lastModified": 1798580527,
-        "narHash": "sha256-o2lWx4SWDaqmmlvdDIPGOqNmcphyYLE7kVAjtRK1tEQ=",
-        "rev": "ec68d34d7ad45d1a722b5333c04f7475962118c4",
-        "revCount": 22604,
+        "lastModified": 1798589922,
+        "narHash": "sha256-xGx6A9/x1uLJi65veb7OYqsjEZlLzpRzzbINC1+f7xA=",
+        "rev": "a6df55b8e118222cc370ebe5339d916b51e88bc8",
+        "revCount": 22617,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.22604%2Brev-ec68d34d7ad45d1a722b5333c04f7475962118c4/01a2c3ee-3f81-79a1-904d-c1cb53e45289/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/synapdeck/synapdeck/0.1.22617%2Brev-a6df55b8e118222cc370ebe5339d916b51e88bc8/01a2c474-d366-7fb3-87d4-240cd12c4828/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -4549,11 +4549,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798444664,
-        "narHash": "sha256-6A6taTouYtyB6iraxAhXvph37ZFPb1MfM7+GJzTbKDo=",
+        "lastModified": 1798587176,
+        "narHash": "sha256-MqTXQ0rRh9R+JGHTZ9pncm7l1NnYh0gVIaKrpAuguLY=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "9239ea01dc0f5a652df6a1e3119df34112a11c63",
+        "rev": "ab3b9154613f16249f62cd976f18da54107cdad6",
         "type": "github"
       },
       "original": {
