@@ -39,6 +39,10 @@
   networking.hostName = "iserlohn";
   networking.hostId = "8425e349";
 
+  # The SSH port is reachable from the internet and every login uses a key, so
+  # do not offer password guessers a PAM prompt.
+  services.openssh.settings.KbdInteractiveAuthentication = false;
+
   rat = {
     # Xeon Gold 6132
     hardware.cpu = {
