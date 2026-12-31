@@ -55,6 +55,15 @@ user_groups_updated = user_groups_non_discord.union(user_groups_discord_updated)
 # Update user's groups
 request.user.ak_groups.set(user_groups_updated)
 
+# Record the address Discord has verified. The user's own email field is not
+# evidence of ownership, because the settings flow lets users edit it freely.
+discord_user_info = context.get("oauth_userinfo") or {}
+if discord_user_info.get("verified") is True and discord_user_info.get("email"):
+    request.user.attributes["verified_email"] = discord_user_info["email"]
+else:
+    request.user.attributes.pop("verified_email", None)
+request.user.save(update_fields=["attributes"])
+
 # Create event with roles changed
 ak_create_event(
     "discord_role_sync",

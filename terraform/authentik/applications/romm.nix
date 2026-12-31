@@ -9,6 +9,8 @@
     oauth2 = {
       clientId = "\${ data.sops_file.romm.data[\"oidc.client_id\"] }";
       clientSecret = "\${ data.sops_file.romm.data[\"oidc.client_secret\"] }";
+      signingKey = "\${ data.authentik_certificate_key_pair.self-signed.id }";
+      attestVerifiedEmail = true;
       launchUrl = "https://romm.thisratis.gay/";
       redirectUris = [
         {

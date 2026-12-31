@@ -166,6 +166,16 @@
           and publishes an empty JWKS, which clients built on go-oidc reject.
         '';
       };
+
+      attestVerifiedEmail = mkOption {
+        type = types.bool;
+        default = false;
+        description = ''
+          Report email_verified as true for users whose current email matches
+          their verified_email attribute. Authentik's own mapping always reports
+          false, because users can change their email without confirming it.
+        '';
+      };
     };
   };
 
@@ -230,6 +240,13 @@ in {
 
   config = {
     resource = {
+      authentik_property_mapping_provider_scope.verified-email = {
+        name = "OAuth Mapping: verified email";
+        scope_name = "email";
+        description = "Email address";
+        expression = lib.removeSuffix "\n" (builtins.readFile ./verified-email.py);
+      };
+
       authentik_provider_oauth2 = lib.mapAttrs' (
         name: cfg:
           lib.nameValuePair "${name}-oauth2" {
@@ -244,7 +261,10 @@ in {
                 matching_mode = uri.matchingMode;
               })
               cfg.oauth2.redirectUris;
-            property_mappings = "\${ data.authentik_property_mapping_provider_scope.with-entitlements.ids }";
+            property_mappings =
+              if cfg.oauth2.attestVerifiedEmail
+              then "\${ concat(data.authentik_property_mapping_provider_scope.without-email.ids, [authentik_property_mapping_provider_scope.verified-email.id]) }"
+              else "\${ data.authentik_property_mapping_provider_scope.with-entitlements.ids }";
             signing_key = lib.mkIf (cfg.oauth2.signingKey != null) cfg.oauth2.signingKey;
           }
       ) (lib.filterAttrs (_name: cfg: cfg.oauth2 != null) config.authentik.applications);
@@ -430,6 +450,14 @@ in {
       managed_list = [
         "goauthentik.io/providers/oauth2/scope-openid"
         "goauthentik.io/providers/oauth2/scope-email"
+        "goauthentik.io/providers/oauth2/scope-profile"
+        "goauthentik.io/providers/oauth2/scope-entitlements"
+      ];
+    };
+
+    data.authentik_property_mapping_provider_scope.without-email = {
+      managed_list = [
+        "goauthentik.io/providers/oauth2/scope-openid"
         "goauthentik.io/providers/oauth2/scope-profile"
         "goauthentik.io/providers/oauth2/scope-entitlements"
       ];
