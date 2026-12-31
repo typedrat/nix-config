@@ -8,7 +8,6 @@
   inherit (lib.options) mkEnableOption;
   inherit (lib.modules) mkIf;
   cfg = config.rat.sops;
-  sshCfg = config.rat.ssh;
 in {
   imports = [
     inputs.sops-nix.nixosModules.sops
@@ -19,13 +18,6 @@ in {
   };
 
   config = mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = sshCfg.enable;
-        message = "SOPS requires SSH to be enabled.";
-      }
-    ];
-
     environment.systemPackages = with pkgs; [
       sops
     ];
@@ -37,10 +29,9 @@ in {
         # its own, generated on it with `age-keygen -pq`. Activation fails if
         # the file is missing.
         keyFile = "${config.rat.impermanence.persistDir}/var/lib/sops-nix/key.txt";
-        sshKeyPaths = map (x: x.path) (
-          builtins.filter (x: x.type == "ed25519") config.services.openssh.hostKeys
-        );
+        sshKeyPaths = [];
       };
+      gnupg.sshKeyPaths = [];
 
       secrets = {
         "users/awilliams/hashedPassword" = {

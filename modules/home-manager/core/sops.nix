@@ -62,10 +62,7 @@ in {
   config = {
     sops = {
       defaultSopsFile = ../../../secrets/default.yaml;
-      age = {
-        keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
-        sshKeyPaths = ["${config.home.homeDirectory}/.ssh/id_ed25519"];
-      };
+      age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
 
       secrets = attrsets.concatMapAttrs fileSecrets cfg;
     };
