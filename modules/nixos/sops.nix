@@ -32,9 +32,15 @@ in {
 
     sops = {
       defaultSopsFile = ../../secrets/default.yaml;
-      age.sshKeyPaths = map (x: x.path) (
-        builtins.filter (x: x.type == "ed25519") config.services.openssh.hostKeys
-      );
+      age = {
+        # SSH keys cannot serve as post-quantum age identities, so each host has
+        # its own, generated on it with `age-keygen -pq`. Activation fails if
+        # the file is missing.
+        keyFile = "${config.rat.impermanence.persistDir}/var/lib/sops-nix/key.txt";
+        sshKeyPaths = map (x: x.path) (
+          builtins.filter (x: x.type == "ed25519") config.services.openssh.hostKeys
+        );
+      };
 
       secrets = {
         "users/awilliams/hashedPassword" = {
