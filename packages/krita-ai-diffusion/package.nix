@@ -11,16 +11,16 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "krita-ai-diffusion";
-  version = "2.0.1";
+  version = "2.1.0";
 
   # Pinned by commit: upstream moves pre-release tags to new commits without
   # changing the version.
   src = fetchFromGitHub {
     owner = "Acly";
     repo = "krita-ai-diffusion";
-    rev = "261981189a3e1433e21dc9b7e162f184c67b000a";
+    rev = "0e3439538c8759c4cd938e3d33adacb02617d5c4";
     fetchSubmodules = true;
-    hash = "sha256-0cmLAnwz8YaBxae/S8jlex+HZssHun6QcdW/HV+sgU8=";
+    hash = "sha256-dqs4kUJJgJjfmnPzaAcIMb3z2Zy6r/IjtlpgzZIW430=";
   };
 
   dontBuild = true;
