@@ -11,13 +11,13 @@
   build123d,
   nix-update-script,
 }: let
-  version = "0.13.0";
+  version = "0.13.1";
 
   src = fetchFromGitHub {
     owner = "yeicor-3d";
     repo = "yet-another-cad-viewer";
     tag = "v${version}";
-    hash = "sha256-H54O4k9rfysOFtwXR0ECAwqIx3mEmOTq5w5L310aoa8=";
+    hash = "sha256-t5Bdb/JP4HSkhgcw3jHS73C9/6+tG2prZrAy/zpEL/w=";
   };
 
   # three-orientation-gizmo is locked to a branch tarball rather than a release.
